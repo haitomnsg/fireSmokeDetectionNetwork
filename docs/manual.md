@@ -1,478 +1,456 @@
 # Wireless Modular Fire & Smoke Detection Network
+## Intelligent Low-Power IoT Safety Monitoring System
 
-## Intelligent Low-Power IoT-Based Safety Monitoring System
-
----
-
-# Project Overview
-
-The **Wireless Modular Fire & Smoke Detection Network** is a distributed IoT-based safety monitoring system designed to detect smoke, rising temperature, and possible fire hazards in multiple locations using low-power wireless sensor nodes.
-
-The system uses multiple battery-powered ESP32-C2 / ESP32-C3 sensor modules placed in different rooms or areas. These nodes continuously monitor environmental conditions and communicate wirelessly with a central monitoring station.
-
-The project focuses on:
-
-* Low-power embedded system design
-* Wireless communication
-* Modular sensor architecture
-* Real-time monitoring
-* API and dashboard integration
-* Expandability for future smart safety applications
+**Version:** 1.0  
+**Project Type:** IoT, Embedded Systems, Wireless Sensor Network  
+**Target Platform:** ESP32-C3 / ESP32-C2 + ESP32 Gateway
 
 ---
 
-# Objectives
+# Abstract
 
-## Main Objectives
+The Wireless Modular Fire & Smoke Detection Network is a distributed IoT-based safety monitoring system designed to detect smoke, abnormal temperature increases, and potential fire hazards across multiple locations. The system consists of battery-powered wireless sensor nodes that continuously monitor environmental conditions and communicate with a central monitoring station through WiFi and MQTT.
 
-* Detect smoke and abnormal temperature conditions
-* Wirelessly transmit sensor data to a central station
-* Display real-time data on an OLED display and dashboard
-* Reduce power consumption using ESP32 deep sleep modes
-* Create a modular and scalable monitoring architecture
-* Provide a public/private API for external applications
-* Implement local alert systems using buzzers
+The project emphasizes low-power operation, modular expansion, real-time monitoring, dashboard visualization, API accessibility, and reliable alert generation. The architecture allows additional sensor modules to be integrated without redesigning the entire system.
 
 ---
 
-# Key Features
+# Table of Contents
 
-## Wireless Communication
-
-* Communication between nodes and server using WiFi/MQTT
-
-## Low Power Operation
-
-* Battery-powered sensor nodes
-* Deep sleep implementation
-* Efficient power management
-
-## Real-Time Monitoring
-
-* Live sensor data visualization
-* Alert notifications
-* Node status tracking
-
-## Modular Design
-
-* New sensor modules can be added easily
-* Scalable multi-node architecture
-
-## Dashboard & API
-
-* Web dashboard for monitoring
-* API access for external systems and applications
-
-## Local Alerts
-
-* Local buzzer activation during danger conditions
+1. Introduction
+2. Problem Statement
+3. Objectives
+4. System Overview
+5. System Architecture
+6. Working Principle
+7. Hardware Components
+8. Software Stack
+9. Communication Architecture
+10. Power Optimization
+11. Dashboard and API
+12. Alert System
+13. Modular Design
+14. Cost Estimation
+15. Future Enhancements
+16. Applications
+17. Conclusion
 
 ---
 
-# System Architecture
+# 1. Introduction
+
+Fire incidents remain one of the most common causes of property damage and safety risks in homes, offices, warehouses, and industrial environments. Traditional fire alarm systems often rely on wired infrastructure and centralized installations, making deployment expensive and inflexible.
+
+This project introduces a wireless and modular fire monitoring solution using ESP32 microcontrollers. Multiple sensor nodes can be deployed across different locations to continuously monitor smoke concentration and temperature. Data is transmitted wirelessly to a central monitoring station where users can view real-time information through an OLED display, web dashboard, and API interface.
+
+The system is designed with power efficiency, scalability, and ease of deployment as primary goals.
+
+---
+
+# 2. Problem Statement
+
+Existing fire detection systems often face several limitations:
+
+- High installation costs
+- Limited scalability
+- Wired infrastructure requirements
+- Lack of remote monitoring
+- Difficult maintenance and expansion
+
+The objective is to develop a low-cost, battery-powered, wireless monitoring system that provides real-time fire risk monitoring and can be expanded easily.
+
+---
+
+# 3. Objectives
+
+## Primary Objectives
+
+- Detect smoke and temperature anomalies
+- Provide real-time wireless monitoring
+- Reduce power consumption using deep sleep modes
+- Support multiple distributed sensor nodes
+- Generate local and remote alerts
+- Provide API access for external systems
+- Enable modular expansion
+
+## Secondary Objectives
+
+- Battery health monitoring
+- Node health monitoring
+- Dashboard visualization
+- Historical data storage
+
+---
+
+# 4. System Overview
+
+The system consists of:
+
+- 2 Sensor Nodes
+- 1 Main Monitoring Station
+- MQTT Communication Layer
+- Dashboard and API Server
+
+Each sensor node periodically collects environmental data and transmits it to the central station. The central station processes, visualizes, and stores the received information.
+
+---
+
+# 5. System Architecture
 
 ```mermaid
 graph TD
 
-A[Sensor Node 1] --> D[Central Server]
-B[Sensor Node 2] --> D
-C[Sensor Node N] --> D
+A[Sensor Node 1]
+B[Sensor Node 2]
 
-D --> E[OLED Display]
-D --> F[Web Dashboard]
-D --> G[API Service]
-D --> H[Database/Logs]
+A --> D[MQTT Broker]
+B --> D
 
-F --> I[User Devices]
-G --> J[External Applications]
+D --> E[Central Monitoring Station]
+
+E --> F[OLED Display]
+E --> G[Web Dashboard]
+E --> H[API Service]
+E --> I[Database]
+
+G --> J[Users]
+H --> K[External Applications]
 ```
 
 ---
 
-# Working Mechanism
+# 6. Working Principle
 
-## Step-by-Step Operation
-
-### 1. Sensor Monitoring
-
-Each sensor node continuously monitors:
-
-* Smoke levels
-* Temperature
-* Battery voltage
-
----
-
-### 2. Power Optimization
-
-The ESP32 node remains in deep sleep most of the time to conserve battery power.
-
-Workflow:
-
-1. Wake up periodically
-2. Read sensors
-3. Process values
-4. Send data wirelessly
-5. Return to deep sleep
-
----
-
-### 3. Data Transmission
-
-Sensor data is transmitted wirelessly to the central server using:
-
-* WiFi
-* MQTT Protocol
-
----
-
-### 4. Central Processing
-
-The central server:
-
-* Receives sensor data
-* Stores logs
-* Updates dashboard
-* Checks danger thresholds
-* Displays status on OLED
-
----
-
-### 5. Alert Generation
-
-If dangerous conditions are detected:
-
-* Local buzzer activates
-* Dashboard warning appears
-* OLED display shows alert
-* API status changes
-
----
-
-# Sensor Node Workflow
+## Sensor Node Workflow
 
 ```mermaid
 flowchart TD
 
 A[Wake Up] --> B[Read Smoke Sensor]
 B --> C[Read Temperature Sensor]
-C --> D[Check Thresholds]
+C --> D[Read Battery Voltage]
 
-D --> E{Danger Detected?}
+D --> E{Danger Condition?}
 
-E -- Yes --> F[Activate Buzzer]
+E -->|Yes| F[Activate Local Buzzer]
 F --> G[Send Emergency Alert]
 
-E -- No --> H[Send Normal Data]
+E -->|No| H[Send Normal Data]
 
-G --> I[Go To Deep Sleep]
+G --> I[Return To Sleep]
 H --> I
+```
+
+## Main Station Workflow
+
+```mermaid
+flowchart TD
+
+A[Receive Data]
+--> B[Store Data]
+
+B --> C[Update OLED]
+
+C --> D[Update Dashboard]
+
+D --> E[Evaluate Alerts]
+
+E --> F[Display Warning]
 ```
 
 ---
 
-# Communication Architecture
+# 7. Hardware Components
+
+## Main Monitoring Station
+
+| Component | Quantity |
+|------------|----------|
+| ESP32 Dev Board | 1 |
+| OLED Display SSD1306 | 1 |
+| Active Buzzer | 1 |
+| LEDs | 3 |
+| Resistors | 3 |
+| Breadboard | 1 |
+| Jumper Wires | Several |
+
+## Sensor Node (Each)
+
+| Component | Quantity |
+|------------|----------|
+| ESP32-C3 Super Mini | 1 |
+| MQ-2 Smoke Sensor | 1 |
+| BME280 Temperature Sensor | 1 |
+| Active Buzzer | 1 |
+| LED | 1 |
+| 18650 Battery | 1 |
+| Battery Holder | 1 |
+| TP4056 Charging Module | 1 |
+| Power Switch | 1 |
+
+## Total Project Hardware
+
+### Microcontrollers
+- 1 × ESP32 Main Station
+- 2 × ESP32-C3 Sensor Nodes
+
+### Sensors
+- 2 × MQ-2 Smoke Sensors
+- 2 × BME280 Sensors
+
+### Power
+- 2 × 18650 Batteries
+- 2 × TP4056 Modules
+
+---
+
+# 8. Software Stack
+
+## Embedded Software
+
+- Arduino IDE
+- PlatformIO (Optional)
+- ESP32 Framework
+- MQTT Client Libraries
+
+## Backend
+
+- Python
+- Flask or FastAPI
+- Mosquitto MQTT Broker
+
+## Frontend
+
+- HTML
+- CSS
+- JavaScript
+
+## Database
+
+- SQLite
+- PostgreSQL (Optional)
+
+---
+
+# 9. Communication Architecture
+
+## Protocol
+
+MQTT is selected as the primary communication protocol because it offers:
+
+- Low bandwidth usage
+- High reliability
+- Lightweight implementation
+- Industry-standard IoT architecture
+
+## Data Flow
 
 ```mermaid
 sequenceDiagram
 
-participant Node as Sensor Node
-participant Server as Central Server
-participant Dashboard as Dashboard/API
+participant Node
+participant Broker
+participant Server
+participant Dashboard
 
-Node->>Server: Send Sensor Data
-Server->>Dashboard: Update Live Data
+Node->>Broker: Publish Sensor Data
+Broker->>Server: Forward Data
+Server->>Dashboard: Update UI
 
-Node->>Server: Emergency Alert
-Server->>Dashboard: Trigger Warning
-Dashboard->>User: Display Notification
+Node->>Broker: Emergency Alert
+Broker->>Server: Alert Event
+Server->>Dashboard: Warning Notification
 ```
 
 ---
 
-# Hardware Components
+# 10. Power Optimization
 
-## Microcontroller
+Power efficiency is a major design goal.
 
-### Sensor Nodes
+## Deep Sleep
 
-* ESP32-C2
-  or
-* ESP32-C3
-
-### Central Receiver
-
-* ESP32
-  or
-* Raspberry Pi
-
----
-
-# Sensors
-
-## Smoke Detection
-
-* MQ-2 Gas Sensor
-
-Used for:
-
-* Smoke detection
-* Gas leakage detection
-
----
-
-## Temperature Sensor
-
-* BME280
-  or
-* DS18B20
-
-Used for:
-
-* Temperature monitoring
-* Environmental sensing
-
----
-
-# Output Devices
-
-## OLED Display
-
-Used for:
-
-* Real-time status display
-* Alert messages
-* Node monitoring
-
----
-
-## Buzzer
-
-Used for:
-
-* Local emergency alerts
-* Warning notifications
-
----
-
-# Power System
-
-## Battery Operation
-
-Each node is battery powered for flexible deployment.
-
-Possible battery types:
-
-* Li-ion battery
-* 18650 battery
-* LiPo battery
-
----
-
-# Power Optimization Techniques
-
-## Deep Sleep Mode
-
-ESP32 remains in low-power mode when inactive.
+The ESP32 remains in deep sleep when inactive.
 
 Benefits:
 
-* Lower power consumption
-* Longer battery life
+- Reduced current consumption
+- Increased battery life
+- Lower maintenance requirements
+
+## Wake-Up Strategy
+
+Nodes wake periodically to:
+
+- Read sensors
+- Send data
+- Return to sleep
+
+## Battery Monitoring
+
+Battery voltage is measured and transmitted to the server.
+
+Dashboard displays:
+
+- Battery percentage
+- Low battery warnings
 
 ---
 
-## Periodic Wake-Up
+# 11. Dashboard and API
 
-The node wakes only during:
+## Dashboard Features
 
-* Scheduled intervals
-* Emergency interrupt events
+- Live smoke readings
+- Temperature monitoring
+- Battery percentage
+- Node status
+- Alert history
+- Real-time graphs
 
----
+## API Features
 
-## Battery Voltage Monitoring
-
-Battery level is continuously monitored and sent to the server.
-
----
-
-# Software Architecture
-
-```mermaid
-graph LR
-
-A[Sensor Firmware] --> B[Communication Layer]
-B --> C[Central Server]
-
-C --> D[Database]
-C --> E[Dashboard]
-C --> F[API Service]
-```
-
----
-
-# Dashboard Features
-
-The dashboard will display:
-
-* Live smoke readings
-* Temperature values
-* Battery percentage
-* Online/offline nodes
-* Alert history
-* Sensor locations
-* Emergency status
-
----
-
-# API System
-
-The system includes an API for:
-
-* Real-time sensor access
-* External integrations
-* Mobile applications
-* Data visualization tools
-
-Example API Response:
+Example Response
 
 ```json
 {
-  "node_id": "Node_01",
-  "smoke_level": 320,
-  "temperature": 41.5,
-  "battery": 82,
+  "node_id": "NODE_01",
+  "smoke": 320,
+  "temperature": 42.5,
+  "battery": 78,
   "status": "WARNING"
 }
 ```
 
----
+Potential Endpoints:
 
-# Modular Design Concept
-
-The project is designed using a modular architecture.
-
-Future modules can include:
-
-* Flame sensor
-* CO2 sensor
-* Humidity sensor
-* Motion detector
-* Gas leakage sensor
-* Air quality sensor
-
-This allows easy future expansion without redesigning the entire system.
+```http
+GET /nodes
+GET /alerts
+GET /node/{id}
+GET /history
+```
 
 ---
 
-# Safety Logic
+# 12. Alert System
 
 ## Alert Levels
 
 ### Normal
 
-* Safe environmental conditions
+- Smoke below threshold
+- Normal temperature
 
 ### Warning
 
-* Moderate smoke or temperature rise
+- Elevated smoke levels
+- Rising temperature
 
 ### Critical
 
-* High smoke concentration and dangerous temperature increase
+- High smoke concentration
+- Dangerous temperature increase
+
+## Local Alert
+
+Each node includes a buzzer.
+
+Benefits:
+
+- Immediate local notification
+- Independent of network availability
 
 ---
 
-# Node Health Monitoring
+# 13. Modular Design
 
-Each node periodically sends a heartbeat signal to the server.
+The project follows a modular architecture.
 
-Purpose:
+Future modules can include:
 
-* Detect offline nodes
-* Ensure system reliability
-* Improve monitoring accuracy
+- Flame Detection Module
+- CO₂ Monitoring Module
+- Humidity Monitoring Module
+- Motion Detection Module
+- Air Quality Module
+- Gas Leak Detection Module
 
----
-
-# Advantages of the System
-
-## Low Power Consumption
-
-Suitable for long-term battery operation.
-
-## Wireless Deployment
-
-Easy installation without extensive wiring.
-
-## Scalable Architecture
-
-Supports multiple sensor nodes.
-
-## Modular Expansion
-
-Easy to add new sensor modules.
-
-## Real-Time Monitoring
-
-Continuous live monitoring and alerts.
-
-## Smart Safety System
-
-Combines smoke and temperature analysis for improved reliability.
+The software architecture allows new modules to be added with minimal modifications.
 
 ---
 
-# Possible Future Improvements
+# 14. Estimated Cost
+
+| Component | Approx. Quantity |
+|------------|----------|
+| ESP32 Main Board | 1 |
+| ESP32-C3 Nodes | 2 |
+| MQ-2 Sensors | 2 |
+| BME280 Sensors | 2 |
+| OLED Display | 1 |
+| Batteries | 2 |
+| Charging Modules | 2 |
+| Miscellaneous Components | Various |
+
+Expected cost depends on supplier and region.
+
+---
+
+# 15. Future Enhancements
 
 ## Mobile Application
 
-Android/iOS monitoring app.
-
-## Cloud Integration
-
-Cloud-based data storage and remote access.
+Android and iOS support.
 
 ## OTA Updates
 
-Wireless firmware updates for nodes.
+Remote firmware updates without USB.
 
-## AI-Based Prediction
+## Cloud Integration
 
-Analyze patterns to predict fire risks.
+Remote monitoring from anywhere.
+
+## AI-Based Risk Prediction
+
+Use historical sensor data to predict potential fire risks.
 
 ## Solar Charging
 
-Solar-powered autonomous nodes.
+Autonomous long-term deployment.
+
+## LoRa Communication
+
+Long-range operation for industrial and agricultural environments.
 
 ---
 
-# Applications
+# 16. Applications
 
-This system can be used in:
+This system can be deployed in:
 
-* Homes
-* Offices
-* Laboratories
-* Factories
-* Warehouses
-* Smart buildings
-* Agricultural storage areas
+- Homes
+- Offices
+- Factories
+- Laboratories
+- Warehouses
+- Server Rooms
+- Agricultural Storage Facilities
+- Smart Buildings
 
 ---
 
-# Conclusion
+# 17. Conclusion
 
-The Wireless Modular Fire & Smoke Detection Network is a scalable, intelligent, and low-power IoT safety system designed for modern monitoring applications.
+The Wireless Modular Fire & Smoke Detection Network provides a scalable, low-power, and intelligent safety monitoring solution using ESP32 microcontrollers and wireless communication.
 
 The project combines:
 
-* Embedded systems
-* Wireless networking
-* Sensor integration
-* Power optimization
-* Real-time monitoring
-* Modular software architecture
+- Embedded Systems
+- IoT Networking
+- Power Optimization
+- Real-Time Monitoring
+- API Integration
+- Modular Design
 
-The system provides an efficient and expandable platform for environmental safety monitoring while maintaining low power consumption and reliable wireless communication.
+Its flexible architecture allows future expansion while maintaining reliability and low operational costs, making it suitable for both academic projects and real-world deployment.
