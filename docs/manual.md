@@ -1,11 +1,29 @@
 # Wireless Modular Fire & Smoke Detection Network
 ## Intelligent Low-Power IoT Safety Monitoring System
 
-**Version:** 1.0  
+**Version:** 1.1 (ESP8266 build)  
 **Project Type:** IoT, Embedded Systems, Wireless Sensor Network  
-**Target Platform:** ESP32-C3 / ESP32-C2 + ESP32 Gateway
+**Target Platform:** ESP8266 (NodeMCU / Wemos D1) Master + ESP32-C3 Sensor Nodes
 
 ---
+
+> ### ESP8266 Build Note
+>
+> This revision targets an **ESP8266 (NodeMCU / Wemos D1 mini)** as the Master /
+> Monitoring Station (the original design used an ESP32). To keep the system
+> self-contained and easy to demo, the ESP8266 Master runs its **own WiFi Access
+> Point** and a small **HTTP/REST API + web dashboard** instead of relying on an
+> external MQTT broker and a separate Flask/PC server. Sensor nodes connect to
+> the Master's access point and push readings directly over HTTP.
+>
+> - **No home router, PC, or MQTT broker required.**
+> - Master IP: `http://192.168.4.1` (WiFi SSID `FireDetector`).
+> - MQTT (Sections 8–9) is retained as an **optional/alternative** architecture
+>   for larger deployments — see [Communication Architecture](#9-communication-architecture).
+>
+> Firmware: [`FireDetectorMaster/`](../FireDetectorMaster) (master) and
+> [`FireDetectorNode/`](../FireDetectorNode) (node).
+> Wiring: [`docs/wiring.md`](wiring.md).
 
 # Abstract
 
@@ -41,7 +59,7 @@ The project emphasizes low-power operation, modular expansion, real-time monitor
 
 Fire incidents remain one of the most common causes of property damage and safety risks in homes, offices, warehouses, and industrial environments. Traditional fire alarm systems often rely on wired infrastructure and centralized installations, making deployment expensive and inflexible.
 
-This project introduces a wireless and modular fire monitoring solution using ESP32 microcontrollers. Multiple sensor nodes can be deployed across different locations to continuously monitor smoke concentration and temperature. Data is transmitted wirelessly to a central monitoring station where users can view real-time information through an OLED display, web dashboard, and API interface.
+This project introduces a wireless and modular fire monitoring solution using ESP8266 and ESP32 microcontrollers. The Master / Monitoring Station is built on an **ESP8266 (NodeMCU)**, while the sensor nodes use ESP32-C3 (or ESP8266) boards. Multiple sensor nodes can be deployed across different locations to continuously monitor smoke concentration and temperature. Data is transmitted wirelessly to the central monitoring station where users can view real-time information through an OLED display, web dashboard, and API interface.
 
 The system is designed with power efficiency, scalability, and ease of deployment as primary goals.
 
@@ -96,6 +114,31 @@ Each sensor node periodically collects environmental data and transmits it to th
 ---
 
 # 5. System Architecture
+
+**ESP8266 build (HTTP over SoftAP — implemented):**
+
+```mermaid
+graph TD
+
+A[Sensor Node 1] -->|HTTP GET /api/data| E
+B[Sensor Node 2] -->|HTTP GET /api/data| E
+
+E[ESP8266 Master<br/>WiFi Access Point]
+
+E --> F[OLED Display]
+E --> G[Web Dashboard :80]
+E --> H[REST API]
+E --> L[Status LEDs + Buzzer]
+
+G --> J[Users / Browser]
+H --> K[External Applications]
+```
+
+The ESP8266 Master is both the WiFi access point **and** the server: nodes push
+readings to it directly over HTTP, and it serves the dashboard at
+`http://192.168.4.1`.
+
+**Optional MQTT architecture (for larger / multi-site deployments):**
 
 ```mermaid
 graph TD
@@ -164,15 +207,19 @@ E --> F[Display Warning]
 
 ## Main Monitoring Station
 
-| Component | Quantity |
-|------------|----------|
-| ESP32 Dev Board | 1 |
-| OLED Display SSD1306 | 1 |
-| Active Buzzer | 1 |
-| LEDs | 3 |
-| Resistors | 3 |
-| Breadboard | 1 |
-| Jumper Wires | Several |
+| Component | Quantity | Pin (NodeMCU / GPIO) |
+|------------|----------|----------------------|
+| ESP8266 Dev Board (NodeMCU / Wemos D1) | 1 | — |
+| OLED Display SSD1306 (I²C, 0x3C) | 1 | SDA D2/GPIO4, SCL D1/GPIO5 |
+| Active Buzzer | 1 | D0 / GPIO16 |
+| Green LED | 1 | D5 / GPIO14 |
+| Yellow LED | 1 | D6 / GPIO12 |
+| Red LED | 1 | D7 / GPIO13 |
+| Resistors (220 Ω) | 3 | one per LED |
+| Breadboard | 1 | — |
+| Jumper Wires | Several | — |
+
+See [`docs/wiring.md`](wiring.md) for the full wiring diagram.
 
 ## Sensor Node (Each)
 
@@ -191,8 +238,8 @@ E --> F[Display Warning]
 ## Total Project Hardware
 
 ### Microcontrollers
-- 1 × ESP32 Main Station
-- 2 × ESP32-C3 Sensor Nodes
+- 1 × ESP8266 (NodeMCU / Wemos D1) Main Station
+- 2 × ESP32-C3 Sensor Nodes (ESP8266 also supported)
 
 ### Sensors
 - 2 × MQ-2 Smoke Sensors
@@ -208,10 +255,16 @@ E --> F[Display Warning]
 
 ## Embedded Software
 
-- Arduino IDE
-- PlatformIO (Optional)
-- ESP32 Framework
-- MQTT Client Libraries
+- Arduino IDE (or PlatformIO)
+- **ESP8266 Core** for Arduino (Master) — Boards Manager URL:
+  `http://arduino.esp8266.com/stable/package_esp8266com_index.json`
+- **ESP32 Core** for Arduino (Sensor Nodes)
+- Libraries (install via Library Manager):
+  - `Adafruit GFX Library`
+  - `Adafruit SSD1306`
+  - `Adafruit BME280 Library` + `Adafruit Unified Sensor` (nodes)
+- Built-in cores provide `ESP8266WebServer` / `WebServer`, `ESP8266HTTPClient` /
+  `HTTPClient`, and `Wire` — no MQTT client needed for the ESP8266 build.
 
 ## Backend
 
@@ -236,12 +289,28 @@ E --> F[Display Warning]
 
 ## Protocol
 
-MQTT is selected as the primary communication protocol because it offers:
+**ESP8266 build (implemented): HTTP/REST over the Master's WiFi Access Point.**
+Each node performs a single `HTTP GET` to the Master per cycle, carrying its
+reading as query parameters, e.g.:
+
+```http
+GET http://192.168.4.1/api/data?id=NODE_01&smoke=320&temp=42.5&batt=78
+```
+
+The Master replies with the evaluated status (`{"status":"WARNING"}`) so the node
+can sound its own buzzer. This needs no broker and no PC — ideal for a portable
+demo or a small installation.
+
+**MQTT (optional, for larger deployments)** is retained as an alternative because
+it offers:
 
 - Low bandwidth usage
 - High reliability
 - Lightweight implementation
 - Industry-standard IoT architecture
+
+It requires an external broker (e.g. Mosquitto) and is the better choice when
+scaling beyond a single access point or integrating with cloud services.
 
 ## Data Flow
 
@@ -249,17 +318,16 @@ MQTT is selected as the primary communication protocol because it offers:
 sequenceDiagram
 
 participant Node
-participant Broker
-participant Server
-participant Dashboard
+participant Master as ESP8266 Master
+participant OLED as OLED/LEDs/Buzzer
+participant Browser
 
-Node->>Broker: Publish Sensor Data
-Broker->>Server: Forward Data
-Server->>Dashboard: Update UI
-
-Node->>Broker: Emergency Alert
-Broker->>Server: Alert Event
-Server->>Dashboard: Warning Notification
+Node->>Master: HTTP GET /api/data (smoke, temp, batt)
+Master->>Master: Evaluate level (NORMAL/WARNING/CRITICAL)
+Master-->>Node: { "status": "WARNING" }
+Master->>OLED: Update display + drive alarm
+Browser->>Master: GET / (dashboard), /api/nodes, /api/status
+Master-->>Browser: Live JSON / HTML
 ```
 
 ---
@@ -270,13 +338,19 @@ Power efficiency is a major design goal.
 
 ## Deep Sleep
 
-The ESP32 remains in deep sleep when inactive.
+Each sensor node enters deep sleep when inactive and wakes on a timer to take
+the next reading (`REPORT_INTERVAL_S` in the node's `config.h`).
 
 Benefits:
 
 - Reduced current consumption
 - Increased battery life
 - Lower maintenance requirements
+
+> **ESP8266 nodes:** deep sleep requires a jumper from **D0 (GPIO16) to RST**.
+> Remove it while flashing if uploads fail.
+> The ESP8266 **Master** does *not* sleep — it must stay awake to serve nodes and
+> the dashboard, so it is USB/mains powered.
 
 ## Wake-Up Strategy
 
@@ -322,13 +396,29 @@ Example Response
 }
 ```
 
-Potential Endpoints:
+Implemented Endpoints (ESP8266 Master, base `http://192.168.4.1`):
 
 ```http
-GET /nodes
-GET /alerts
-GET /node/{id}
-GET /history
+GET /                 # live HTML dashboard
+GET /api/status       # overall system summary
+GET /api/nodes        # array of all node readings
+GET /api/register?id=NODE_01            # register a node
+GET /api/data?id=NODE_01&smoke=320&temp=42.5&batt=78   # push a reading
+```
+
+`/api/status` example response:
+
+```json
+{ "nodes": 2, "online": 2, "level": "WARNING", "uptime": 1234 }
+```
+
+`/api/nodes` example response:
+
+```json
+{ "nodes": [
+  { "id":"NODE_01", "smoke":320, "temperature":42.5, "battery":78,
+    "status":"WARNING", "online":true, "age":3 }
+] }
 ```
 
 ---
@@ -384,7 +474,7 @@ The software architecture allows new modules to be added with minimal modificati
 
 | Component | Approx. Quantity |
 |------------|----------|
-| ESP32 Main Board | 1 |
+| ESP8266 Main Board (NodeMCU) | 1 |
 | ESP32-C3 Nodes | 2 |
 | MQ-2 Sensors | 2 |
 | BME280 Sensors | 2 |
@@ -442,7 +532,7 @@ This system can be deployed in:
 
 # 17. Conclusion
 
-The Wireless Modular Fire & Smoke Detection Network provides a scalable, low-power, and intelligent safety monitoring solution using ESP32 microcontrollers and wireless communication.
+The Wireless Modular Fire & Smoke Detection Network provides a scalable, low-power, and intelligent safety monitoring solution using ESP8266/ESP32 microcontrollers and wireless communication.
 
 The project combines:
 

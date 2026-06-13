@@ -1,0 +1,56 @@
+# Wireless Modular Fire & Smoke Detection Network
+
+A self-contained, low-power IoT fire/smoke monitoring system.
+
+- **Master / Monitoring Station** — `ESP8266` (NodeMCU / Wemos D1 mini). Runs its
+  own WiFi access point, an HTTP REST API, a live web dashboard, an OLED display,
+  and status LEDs + buzzer.
+- **Sensor Nodes** — `ESP32-C3 Super Mini` (or ESP8266). Read MQ-2 smoke + BME280
+  temperature, push readings to the master over WiFi, then deep sleep.
+
+No router, PC, or MQTT broker is required — the master **is** the server.
+
+```
+Sensor Node ──WiFi──► ESP8266 Master (AP 192.168.4.1) ──► OLED + LEDs + Buzzer + Web Dashboard
+```
+
+## Repository layout
+
+| Path | What |
+|------|------|
+| [`FireDetectorMaster/`](FireDetectorMaster) | Master firmware (ESP8266) |
+| [`FireDetectorNode/`](FireDetectorNode) | Sensor node firmware (ESP32-C3 / ESP8266) |
+| [`docs/manual.md`](docs/manual.md) | Full project manual |
+| [`docs/wiring.md`](docs/wiring.md) | Wiring diagrams & pin maps |
+
+## Quick start
+
+### 1. Arduino IDE setup
+- Install **ESP8266** and **ESP32** board cores (Boards Manager).
+  - ESP8266 URL: `http://arduino.esp8266.com/stable/package_esp8266com_index.json`
+- Install libraries (Library Manager):
+  `Adafruit GFX Library`, `Adafruit SSD1306`, `Adafruit BME280 Library`,
+  `Adafruit Unified Sensor`.
+
+### 2. Flash the Master
+- Open [`FireDetectorMaster/FireDetectorMaster.ino`](FireDetectorMaster/FireDetectorMaster.ino).
+- Select board **NodeMCU 1.0 (ESP-12E)** (or your ESP8266), upload.
+- After boot the serial monitor (115200) prints the AP IP (`192.168.4.1`).
+
+### 3. Flash each Node
+- Open [`FireDetectorNode/FireDetectorNode.ino`](FireDetectorNode/FireDetectorNode.ino).
+- Edit `config.h`: set a unique `NODE_ID` (`NODE_01`, `NODE_02`, …).
+- Select your node board (**ESP32C3 Dev Module** or NodeMCU) and upload.
+  - *ESP8266 nodes:* jumper **D0→RST** for deep-sleep wake (remove while flashing).
+
+### 4. View it
+- On a phone/laptop, join WiFi **`FireDetector`** (password `12345678`).
+- Open **http://192.168.4.1** for the live dashboard.
+
+## Configuration
+
+All pins, thresholds and credentials live in the `config.h` of each sketch.
+Defaults — smoke (0–1000 scale): warn ≥ 300, critical ≥ 600; temperature:
+warn ≥ 45 °C, critical ≥ 60 °C; node marked offline after 30 s.
+
+See [`docs/wiring.md`](docs/wiring.md) for exact pin connections.

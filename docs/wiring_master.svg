@@ -1,0 +1,105 @@
+<svg width="100%" viewBox="0 0 780 560" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>ESP8266 Master wiring diagram</title>
+  <desc>Wiring for the ESP8266 NodeMCU master: SSD1306 OLED on I2C (D2/D1), three status LEDs through 220 ohm resistors on D5/D6/D7, and an active buzzer on D0, with VCC to 3V3 and a common GND.</desc>
+  <style>
+    .t  { fill: #1c1c1c; font-family: system-ui, sans-serif; }
+    .ts { fill: #6b6b6b; font-family: system-ui, sans-serif; }
+    .pin{ fill: #1c1c1c; font-family: ui-monospace, monospace; }
+    .board { fill: #fafafa; stroke: #c9c9c9; }
+    .comp  { fill: #fafafa; stroke: #c9c9c9; }
+    .wire  { stroke-width: 2.5; fill: none; }
+    .tab   { fill: #ffffff; stroke: #c9c9c9; }
+  </style>
+
+  <text x="24" y="30" class="t" font-size="18" font-weight="700">ESP8266 Master — Wiring</text>
+  <text x="24" y="50" class="ts" font-size="12">NodeMCU / Wemos D1 · OLED + 3 LEDs + buzzer</text>
+
+  <rect x="520" y="95" width="190" height="400" rx="12" class="board" stroke-width="2"/>
+  <text x="615" y="120" class="t" font-size="13" font-weight="700" text-anchor="middle">ESP8266</text>
+  <text x="615" y="137" class="ts" font-size="11" text-anchor="middle">NodeMCU</text>
+  <rect x="560" y="455" width="110" height="26" rx="5" class="tab"/>
+  <text x="615" y="472" class="ts" font-size="11" text-anchor="middle">USB &#9664; 5V power</text>
+
+  <g font-size="11">
+    <rect x="486" y="155" width="34" height="20" class="tab"/><text x="503" y="169" class="pin" font-size="10" text-anchor="middle">D2</text>
+    <rect x="486" y="190" width="34" height="20" class="tab"/><text x="503" y="204" class="pin" font-size="10" text-anchor="middle">D1</text>
+    <rect x="486" y="240" width="34" height="20" class="tab"/><text x="503" y="254" class="pin" font-size="10" text-anchor="middle">D5</text>
+    <rect x="486" y="278" width="34" height="20" class="tab"/><text x="503" y="292" class="pin" font-size="10" text-anchor="middle">D6</text>
+    <rect x="486" y="316" width="34" height="20" class="tab"/><text x="503" y="330" class="pin" font-size="10" text-anchor="middle">D7</text>
+    <rect x="486" y="362" width="34" height="20" class="tab"/><text x="503" y="376" class="pin" font-size="10" text-anchor="middle">D0</text>
+    <rect x="486" y="400" width="34" height="20" class="tab"/><text x="503" y="414" class="pin" font-size="9" text-anchor="middle">3V3</text>
+    <rect x="486" y="430" width="34" height="20" class="tab"/><text x="503" y="444" class="pin" font-size="9" text-anchor="middle">GND</text>
+  </g>
+  <g class="ts" font-size="10" font-family="ui-monospace, monospace">
+    <text x="528" y="169">GPIO4</text>
+    <text x="528" y="204">GPIO5</text>
+    <text x="528" y="254">GPIO14</text>
+    <text x="528" y="292">GPIO12</text>
+    <text x="528" y="330">GPIO13</text>
+    <text x="528" y="376">GPIO16</text>
+  </g>
+
+  <line x1="300" y1="150" x2="300" y2="420" stroke="#ef4444" stroke-width="2"/>
+  <line x1="320" y1="150" x2="320" y2="445" stroke="#111111" stroke-width="2"/>
+  <text x="300" y="142" fill="#ef4444" font-size="10" text-anchor="middle" font-family="ui-monospace, monospace">3V3</text>
+  <text x="320" y="142" fill="#111111" font-size="10" text-anchor="middle" font-family="ui-monospace, monospace">GND</text>
+  <path d="M300 410 H486" class="wire" stroke="#ef4444"/>
+  <path d="M320 440 H486" class="wire" stroke="#111111"/>
+
+  <rect x="30" y="150" width="160" height="74" rx="8" class="comp" stroke-width="2"/>
+  <text x="110" y="172" class="t" font-size="12" font-weight="700" text-anchor="middle">OLED SSD1306</text>
+  <text x="110" y="188" class="ts" font-size="10" text-anchor="middle">I&#178;C &#183; addr 0x3C</text>
+  <g class="pin" font-size="10">
+    <text x="44" y="210">SDA</text><text x="86" y="210">SCL</text><text x="126" y="210">VCC</text><text x="162" y="210">GND</text>
+  </g>
+  <path d="M48 214 V165 H486" class="wire" stroke="#3b82f6"/>
+  <path d="M90 214 V200 H486" class="wire" stroke="#a855f7"/>
+  <path d="M130 214 V232 H300" class="wire" stroke="#ef4444"/>
+  <path d="M165 214 V240 H320" class="wire" stroke="#111111"/>
+  <text x="250" y="160" fill="#3b82f6" font-size="9" font-family="ui-monospace, monospace">SDA</text>
+  <text x="250" y="196" fill="#a855f7" font-size="9" font-family="ui-monospace, monospace">SCL</text>
+
+  <g>
+    <circle cx="150" cy="250" r="9" fill="#22c55e" stroke="#111" stroke-width="1"/>
+    <text x="40" y="254" class="t" font-size="11">Green</text>
+    <rect x="170" y="244" width="34" height="12" rx="2" fill="none" stroke="#888"/>
+    <text x="187" y="240" class="ts" font-size="8" text-anchor="middle">220&#937;</text>
+    <path d="M204 250 H486" class="wire" stroke="#22c55e"/>
+    <path d="M141 250 H320" class="wire" stroke="#111111" stroke-dasharray="3 3"/>
+  </g>
+  <g>
+    <circle cx="150" cy="288" r="9" fill="#eab308" stroke="#111" stroke-width="1"/>
+    <text x="40" y="292" class="t" font-size="11">Yellow</text>
+    <rect x="170" y="282" width="34" height="12" rx="2" fill="none" stroke="#888"/>
+    <text x="187" y="278" class="ts" font-size="8" text-anchor="middle">220&#937;</text>
+    <path d="M204 288 H486" class="wire" stroke="#eab308"/>
+    <path d="M141 288 H320" class="wire" stroke="#111111" stroke-dasharray="3 3"/>
+  </g>
+  <g>
+    <circle cx="150" cy="326" r="9" fill="#ef4444" stroke="#111" stroke-width="1"/>
+    <text x="40" y="330" class="t" font-size="11">Red</text>
+    <rect x="170" y="320" width="34" height="12" rx="2" fill="none" stroke="#888"/>
+    <text x="187" y="316" class="ts" font-size="8" text-anchor="middle">220&#937;</text>
+    <path d="M204 326 H486" class="wire" stroke="#ef4444"/>
+    <path d="M141 326 H320" class="wire" stroke="#111111" stroke-dasharray="3 3"/>
+  </g>
+
+  <rect x="30" y="352" width="150" height="42" rx="8" class="comp" stroke-width="2"/>
+  <text x="105" y="370" class="t" font-size="12" font-weight="700" text-anchor="middle">Active Buzzer</text>
+  <g class="pin" font-size="10"><text x="44" y="388">I/O</text><text x="86" y="388">VCC</text><text x="128" y="388">GND</text></g>
+  <path d="M50 392 V372 H486" class="wire" stroke="#f97316"/>
+  <path d="M92 392 V398 H300 V410" class="wire" stroke="#ef4444"/>
+  <path d="M132 392 V404 H320" class="wire" stroke="#111111"/>
+
+  <rect x="30" y="430" width="430" height="100" rx="8" class="comp" stroke-width="1"/>
+  <text x="44" y="450" class="t" font-size="11" font-weight="700">Legend</text>
+  <g font-size="10" class="ts">
+    <line x1="44" y1="466" x2="74" y2="466" stroke="#3b82f6" stroke-width="2.5"/><text x="80" y="470">I&#178;C SDA</text>
+    <line x1="160" y1="466" x2="190" y2="466" stroke="#a855f7" stroke-width="2.5"/><text x="196" y="470">I&#178;C SCL</text>
+    <line x1="280" y1="466" x2="310" y2="466" stroke="#f97316" stroke-width="2.5"/><text x="316" y="470">Buzzer signal</text>
+    <line x1="44" y1="486" x2="74" y2="486" stroke="#ef4444" stroke-width="2.5"/><text x="80" y="490">3V3 / LED+</text>
+    <line x1="160" y1="486" x2="190" y2="486" stroke="#111111" stroke-width="2.5"/><text x="196" y="490">GND (solid)</text>
+    <line x1="280" y1="486" x2="310" y2="486" stroke="#111111" stroke-width="2.5" stroke-dasharray="3 3"/><text x="316" y="490">LED cathode&#8594;GND</text>
+    <text x="44" y="514" font-size="10">LEDs: long leg (anode) &#8594; 220&#937; &#8594; GPIO &#183; short leg &#8594; GND.  OLED 0x3C (try 0x3D).</text>
+  </g>
+</svg>
