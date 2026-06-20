@@ -76,7 +76,7 @@ async function refresh(){
         <h2>${nd.id} <span class="pill">${nd.status}</span></h2>
         <div class="row"><span>Smoke</span><span>${nd.smoke} / 1000</span></div>
         <div class="row"><span>Temperature</span><span>${nd.temperature} &deg;C</span></div>
-        <div class="row"><span>Battery</span><span>${nd.battery} %</span></div>
+        <div class="row"><span>Humidity</span><span>${nd.humidity} %</span></div>
         <div class="row"><span>Last seen</span><span>${nd.age}s ago</span></div>
       </div>`).join('');
   }catch(e){
@@ -129,7 +129,7 @@ static void handleRegister()
     server.send(200, "application/json", "{\"ok\":true}");
 }
 
-// /api/data?id=NODE_01&smoke=320&temp=42.5&batt=78
+// /api/data?id=NODE_01&smoke=320&temp=42.5&hum=55
 static void handleData()
 {
     if (!server.hasArg("id"))
@@ -141,17 +141,17 @@ static void handleData()
     String id    = server.arg("id");
     int    smoke = server.hasArg("smoke") ? server.arg("smoke").toInt()   : 0;
     float  temp  = server.hasArg("temp")  ? server.arg("temp").toFloat()  : 0.0;
-    int    batt  = server.hasArg("batt")  ? server.arg("batt").toInt()    : 0;
+    float  hum   = server.hasArg("hum")   ? server.arg("hum").toFloat()   : 0.0;
 
-    int i = updateNodeData(id, smoke, temp, batt);
+    int i = updateNodeData(id, smoke, temp, hum);
     if (i == -1)
     {
         server.send(507, "application/json", "{\"error\":\"node table full\"}");
         return;
     }
 
-    Serial.printf("DATA  %s  smoke=%d  temp=%.1f  batt=%d  -> %s\n",
-                  id.c_str(), smoke, temp, batt, nodeStatus(i).c_str());
+    Serial.printf("DATA  %s  smoke=%d  temp=%.1f  hum=%.0f  -> %s\n",
+                  id.c_str(), smoke, temp, hum, nodeStatus(i).c_str());
 
     // Echo back the master's verdict so the node can sound its own buzzer.
     String resp = "{\"status\":\"" + nodeStatus(i) + "\"}";

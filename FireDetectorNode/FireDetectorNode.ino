@@ -2,16 +2,14 @@
 //  Wireless Modular Fire & Smoke Detection Network
 //  SENSOR NODE   -   ESP32-C3 Super Mini  (also builds on ESP8266)
 //
-//  Cycle:  wake -> read MQ-2 + BME280 + battery -> local danger check
+//  Cycle:  wake -> read MQ-2 + DHT11 -> local danger check
 //          -> push to master over HTTP -> deep sleep -> repeat
 //
 //  All settings live in config.h
 // =====================================================================
 
 #include "config.h"
-#include <Wire.h>
-#include <Adafruit_Sensor.h>
-#include <Adafruit_BME280.h>
+#include <DHT.h>
 
 #if defined(ESP32)
   #include <WiFi.h>
@@ -22,8 +20,7 @@
   #include <WiFiClient.h>
 #endif
 
-Adafruit_BME280 bme;
-bool bmeOk = false;
+DHT dht(DHT_PIN, DHT_TYPE);
 
 // ---------------------------------------------------------------------------
 void setup()
@@ -39,16 +36,18 @@ void setup()
     digitalWrite(BUZZER_PIN, LOW);
     digitalWrite(LED_PIN,    LOW);
 
-    Wire.begin(I2C_SDA, I2C_SCL);
-    bmeOk = bme.begin(0x76) || bme.begin(0x77);
-    if (!bmeOk) Serial.println(F("BME280 not found (continuing)"));
+    dht.begin();
+    delay(50);   // DHT11 needs a moment after power-up before the first read
 
     // --- 1. Read sensors ---------------------------------------------------
     int   smoke = readSmoke();
-    float temp  = bmeOk ? bme.readTemperature() : 0.0;
-    int   batt  = readBatteryPercent();
+    float temp  = dht.readTemperature();      // deg C, NaN if read failed
+    float hum   = dht.readHumidity();         // %RH,  NaN if read failed
 
-    Serial.printf("smoke=%d  temp=%.1f C  batt=%d%%\n", smoke, temp, batt);
+    if (isnan(temp)) { Serial.println(F("DHT11 temp read failed")); temp = 0.0; }
+    if (isnan(hum))  { hum = 0.0; }
+
+    Serial.printf("smoke=%d  temp=%.1f C  hum=%.0f%%\n", smoke, temp, hum);
 
     // --- 2. Local danger -> buzzer + LED ----------------------------------
     bool danger = (smoke >= SMOKE_CRIT_LOCAL) || (temp >= TEMP_CRIT_LOCAL);
@@ -69,7 +68,7 @@ void setup()
     // --- 3. Send to master -------------------------------------------------
     if (connectWiFi())
     {
-        sendReading(smoke, temp, batt);
+        sendReading(smoke, temp, hum);
     }
     else
     {
@@ -96,21 +95,6 @@ int readSmoke()
     return (int)scaled;
 }
 
-int readBatteryPercent()
-{
-#if BATTERY_ENABLED
-    long raw = analogRead(BATT_PIN);
-    float vadc = (raw / ADC_MAX) * 3.3;
-    float vbat = vadc * BATT_DIVIDER;
-    float pct  = (vbat - BATT_EMPTY_V) / (BATT_FULL_V - BATT_EMPTY_V) * 100.0;
-    if (pct < 0)   pct = 0;
-    if (pct > 100) pct = 100;
-    return (int)pct;
-#else
-    return 100;   // battery sensing disabled on this board
-#endif
-}
-
 // ---------------------------------------------------------------------------
 //  Networking
 // ---------------------------------------------------------------------------
@@ -133,13 +117,13 @@ bool connectWiFi()
     return WiFi.status() == WL_CONNECTED;
 }
 
-void sendReading(int smoke, float temp, int batt)
+void sendReading(int smoke, float temp, float hum)
 {
     String url = "http://" + String(MASTER_HOST) + ":" + String(MASTER_PORT) +
                  "/api/data?id=" + NODE_ID +
                  "&smoke=" + String(smoke) +
                  "&temp="  + String(temp, 1) +
-                 "&batt="  + String(batt);
+                 "&hum="   + String(hum, 0);
 
 #if defined(ESP32)
     HTTPClient http;

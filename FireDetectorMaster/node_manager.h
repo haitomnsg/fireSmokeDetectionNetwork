@@ -10,7 +10,7 @@ struct NodeData
     String id;
     int smoke;              // 0..1000 scaled smoke level
     float temperature;      // deg C
-    int battery;            // 0..100 %
+    float humidity;         // %RH (from DHT11)
     bool online;
     unsigned long lastSeen; // millis() of last received packet
 };
@@ -24,7 +24,7 @@ int registerNode(String id);
 
 // Stores a fresh reading for a node, registering it if unknown.
 // Returns the node index, or -1 if the table is full.
-int updateNodeData(String id, int smoke, float temperature, int battery);
+int updateNodeData(String id, int smoke, float temperature, float humidity);
 
 // Status helpers -------------------------------------------------------------
 void updateNodeStatus();          // marks nodes offline after NODE_TIMEOUT_MS

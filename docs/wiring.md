@@ -22,42 +22,51 @@ This guide covers the **ESP8266 build** of the project.
 | OLED SSD1306      | SCL    | D1          | 5     | I²C clock                      |
 | OLED SSD1306      | VCC    | 3V3         | —     | 3.3 V                          |
 | OLED SSD1306      | GND    | GND         | —     |                                |
-| Green LED         | +      | D5          | 14    | "all normal" → 220 Ω to GND    |
-| Yellow LED        | +      | D6          | 12    | "warning" → 220 Ω to GND       |
-| Red LED           | +      | D7          | 13    | "critical" → 220 Ω to GND      |
-| Active buzzer     | I/O    | D0          | 16    | on/off; boot-safe pin          |
-| Active buzzer     | VCC/GND| 3V3 / GND   | —     | 3-pin module                   |
+| RGB LED           | R      | D7          | 13    | red channel → 220 Ω → pin      |
+| RGB LED           | G      | D0          | 16    | green channel → 220 Ω → pin    |
+| RGB LED           | B      | D6          | 12    | blue channel → 220 Ω → pin     |
+| RGB LED           | common | GND         | —     | common **cathode** → GND       |
+| Active buzzer     | +      | D5          | 14    | on/off (D8 was unreliable here)|
+| Active buzzer     | –      | GND         | —     | 2-pin buzzer                   |
 
 ### Connection diagram
 
 ```
                      ESP8266 NodeMCU (Master)
                   ┌───────────────────────────┐
-   OLED SDA ──────┤ D2 (GPIO4)        3V3 ├────── OLED VCC, Buzzer VCC
+   OLED SDA ──────┤ D2 (GPIO4)        3V3 ├────── OLED VCC
    OLED SCL ──────┤ D1 (GPIO5)        GND ├────── common GND rail
                   │                          │
-  Green LED ──[220Ω]──┤ D5 (GPIO14)          │
- Yellow LED ──[220Ω]──┤ D6 (GPIO12)          │
-    Red LED ──[220Ω]──┤ D7 (GPIO13)          │
-     Buzzer ─────────┤ D0 (GPIO16)           │
+ RGB LED  R ─[220Ω]──┤ D7 (GPIO13)           │
+ RGB LED  G ─[220Ω]──┤ D0 (GPIO16)           │
+ RGB LED  B ─[220Ω]──┤ D6 (GPIO12)           │
+ RGB common ─────────────────── GND          │
+   Buzzer + ─────────┤ D5 (GPIO14)           │
+   Buzzer – ─────────────────── GND          │
                   │                          │
                   │   USB  ◄── 5 V power     │
                   └───────────────────────────┘
 
-  LED:    GPIO ──[220Ω]──►|── GND      (long leg / anode to resistor)
-  OLED:   I²C device, address 0x3C (some boards 0x3D)
-  Buzzer: ACTIVE type (built-in tone). 3-pin module: VCC, GND, I/O→D0.
+  RGB LED: common-CATHODE — common pin → GND, each colour → 220Ω → its GPIO.
+           A colour lights when its GPIO is HIGH (green=normal,
+           yellow=red+green=warning, red=critical).
+  OLED:    I²C device, address 0x3C (some boards 0x3D).
+  Buzzer:  ACTIVE type — built-in oscillator, so a steady HIGH sounds it.
+           Driven on/off (digitalWrite) on D5/GPIO14 — do NOT use tone().
 ```
 
 ### Notes
-- Power the master from USB (5 V). The OLED and buzzer run from the **3V3** pin.
-- All grounds must share a common rail (OLED, LEDs, buzzer, ESP8266).
+- Power the master from USB (5 V). The OLED runs from the **3V3** pin; the
+  active buzzer is driven directly by the GPIO (no separate VCC).
+- All grounds must share a common rail (OLED, RGB LED common, buzzer –, ESP8266).
 - If the OLED stays blank, it is almost always the I²C **address** (try `0x3D`)
   or SDA/SCL swapped.
 
 ---
 
 ## 2. Sensor Node — ESP32-C3 Super Mini (recommended)
+
+![Node wiring diagram](wiring_node.svg)
 
 ### Pin map
 
@@ -66,12 +75,14 @@ This guide covers the **ESP8266 build** of the project.
 | MQ-2 smoke sensor | A0     | 1    | analog out → ADC1                    |
 | MQ-2 smoke sensor | VCC    | 5V   | **MQ-2 heater needs 5 V**            |
 | MQ-2 smoke sensor | GND    | GND  |                                      |
-| BME280            | SDA    | 8    | I²C data                             |
-| BME280            | SCL    | 9    | I²C clock                            |
-| BME280            | VCC    | 3V3  |                                      |
+| DHT11             | DATA   | 4    | single-wire digital (10 kΩ pull-up)  |
+| DHT11             | VCC    | 3V3  | 3.3 V                                |
+| DHT11             | GND    | GND  |                                      |
 | Buzzer            | I/O    | 3    | local alarm                          |
 | Status LED        | +      | 10   | 220 Ω to GND                         |
-| Battery sense     | —      | 0    | 18650 via 2:1 divider (100k/100k)    |
+
+> The node is **battery powered + rechargeable** via the TP4056, but it does
+> **not** measure battery percentage (no ADC divider needed).
 
 ### Connection diagram
 
@@ -79,18 +90,13 @@ This guide covers the **ESP8266 build** of the project.
                     ESP32-C3 Super Mini (Node)
                   ┌───────────────────────────┐
   MQ-2 AO ────────┤ GPIO1 (ADC)         5V ├──── MQ-2 VCC
-  BME SDA ────────┤ GPIO8              3V3 ├──── BME280 VCC
-  BME SCL ────────┤ GPIO9              GND ├──── common GND
-   Buzzer ────────┤ GPIO3                    │
+ DHT11 DATA ──────┤ GPIO4              3V3 ├──── DHT11 VCC / MQ-2 logic
+   Buzzer ────────┤ GPIO3              GND ├──── common GND
   LED ─[220Ω]─────┤ GPIO10                   │
-  Vbatt/2 ────────┤ GPIO0 (ADC)              │
                   └───────────────────────────┘
 
-  Battery divider (read 4.2 V on a 3.3 V ADC):
-
-     +Vbatt ──[100kΩ]──┬──[100kΩ]── GND
-                        │
-                        └──► GPIO0 (ADC)
+  DHT11: 3-pin modules already include the 10 kΩ pull-up on DATA. With a
+         bare 4-pin DHT11, add a 10 kΩ resistor from DATA to VCC.
 ```
 
 ### Power (TP4056 + 18650)
@@ -117,8 +123,7 @@ auto-detects the board.
 | Peripheral        | Signal | NodeMCU pin | GPIO | Notes                         |
 |-------------------|--------|-------------|------|-------------------------------|
 | MQ-2 smoke sensor | A0     | A0          | —    | single ADC                    |
-| BME280            | SDA    | D2          | 4    |                               |
-| BME280            | SCL    | D1          | 5    |                               |
+| DHT11             | DATA   | D2          | 4    | single-wire (10 kΩ pull-up)   |
 | Buzzer            | I/O    | D5          | 14   |                               |
 | Status LED        | +      | D6          | 12   | 220 Ω to GND                  |
 | **Deep-sleep**    | wake   | D0 → RST    | 16   | **jumper D0 to RST**          |
@@ -126,10 +131,8 @@ auto-detects the board.
 ### Important ESP8266 node notes
 - **Deep sleep requires a jumper from `D0` (GPIO16) to `RST`.** Without it the
   node will not wake. Remove the jumper while flashing if uploads fail.
-- The ESP8266 has only **one ADC (A0)**, used for the MQ-2 sensor, so battery
-  percentage is **disabled** (`BATTERY_ENABLED 0`) and reported as 100 %.
-- A0 on a NodeMCU already has an onboard divider to ~3.3 V — feed the MQ-2
-  analog output directly.
+- The MQ-2 uses the single ADC (A0). A0 on a NodeMCU already has an onboard
+  divider to ~3.3 V — feed the MQ-2 analog output directly.
 
 ---
 
@@ -138,7 +141,7 @@ auto-detects the board.
 ```
    ┌──────────────┐        WiFi (SoftAP)        ┌──────────────────────┐
    │  Sensor Node │  ── HTTP GET /api/data ──►  │   MASTER (ESP8266)    │
-   │  MQ-2 + BME  │      192.168.4.1            │  OLED + LEDs + Buzzer │
+   │ MQ-2 + DHT11 │      192.168.4.1            │  OLED + LEDs + Buzzer │
    │  + buzzer    │                             │  Web dashboard :80    │
    └──────────────┘                             └──────────┬───────────┘
    ┌──────────────┐                                         │

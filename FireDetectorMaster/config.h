@@ -28,18 +28,34 @@
 #define OLED_ADDR       0x3C              // common SSD1306 address (some are 0x3D)
 #define OLED_ROTATE_MS  4000              // how long each screen is shown
 
-// ---------------------------------------------------------------------
-//  Status LEDs  (each LED through a 220R resistor to GND)
-// ---------------------------------------------------------------------
-#define LED_GREEN       14                // D5  - all normal
-#define LED_YELLOW      12                // D6  - warning
-#define LED_RED         13                // D7  - critical
+// Some OLED panels have damaged rows along the very top edge. Everything
+// drawn on the display is shifted DOWN by this many pixels so nothing is
+// rendered in that dead band. Set to 0 for a healthy panel.
+#define OLED_TOP_OFFSET 5
 
 // ---------------------------------------------------------------------
-//  Buzzer  (active buzzer, on/off only)
-//  D0 = GPIO16 is used because it has no boot-time restriction.
+//  Status RGB LED  (single 4-pin RGB LED: R, G, B + one common pin)
+//  Common-cathode wiring: the common (4th) pin goes to GND and each colour
+//  channel lights when its GPIO is driven HIGH.
+//  Put a 220R resistor in series with EACH colour leg (R, G, B).
+//
+//  Shown colour per alert level:  NORMAL=green, WARNING=yellow(R+G), CRITICAL=red
 // ---------------------------------------------------------------------
-#define BUZZER_PIN      16                // D0
+#define RGB_COMMON_ANODE 0                // 0 = common cathode (common->GND),
+                                          // 1 = common anode  (common->3V3, inverted)
+#define RGB_R           16                // D0  - green channel (moved off D5; D5 now drives the buzzer)
+#define RGB_G           12                // D6  - blue channel (unused by alerts, wired for completeness)
+#define RGB_B           13                // D7  - red channel
+
+// ---------------------------------------------------------------------
+//  Buzzer  (ACTIVE buzzer: 2 pins, + and -)
+//  An active buzzer has its own oscillator, so a steady HIGH makes it sound.
+//  Drive it on/off with digitalWrite -- do NOT use tone() (that toggles the
+//  pin and the buzzer never gets a sustained voltage, so it stays silent).
+//  On D5/GPIO14 (D8/GPIO15 didn't drive the buzzer reliably on this board).
+//  Wiring:  buzzer (+) -> D5,  buzzer (-) -> GND.
+// ---------------------------------------------------------------------
+#define BUZZER_PIN      14                // D5
 
 // ---------------------------------------------------------------------
 //  Alert thresholds

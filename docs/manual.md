@@ -93,7 +93,7 @@ The objective is to develop a low-cost, battery-powered, wireless monitoring sys
 
 ## Secondary Objectives
 
-- Battery health monitoring
+- Humidity monitoring (DHT11)
 - Node health monitoring
 - Dashboard visualization
 - Historical data storage
@@ -128,7 +128,7 @@ E[ESP8266 Master<br/>WiFi Access Point]
 E --> F[OLED Display]
 E --> G[Web Dashboard :80]
 E --> H[REST API]
-E --> L[Status LEDs + Buzzer]
+E --> L[Status RGB LED + Buzzer]
 
 G --> J[Users / Browser]
 H --> K[External Applications]
@@ -169,9 +169,9 @@ H --> K[External Applications]
 ```mermaid
 flowchart TD
 
-A[Wake Up] --> B[Read Smoke Sensor]
-B --> C[Read Temperature Sensor]
-C --> D[Read Battery Voltage]
+A[Wake Up] --> B[Read MQ-2 Smoke Sensor]
+B --> C[Read DHT11 Temp + Humidity]
+C --> D[Scale / validate readings]
 
 D --> E{Danger Condition?}
 
@@ -211,11 +211,9 @@ E --> F[Display Warning]
 |------------|----------|----------------------|
 | ESP8266 Dev Board (NodeMCU / Wemos D1) | 1 | — |
 | OLED Display SSD1306 (I²C, 0x3C) | 1 | SDA D2/GPIO4, SCL D1/GPIO5 |
-| Active Buzzer | 1 | D0 / GPIO16 |
-| Green LED | 1 | D5 / GPIO14 |
-| Yellow LED | 1 | D6 / GPIO12 |
-| Red LED | 1 | D7 / GPIO13 |
-| Resistors (220 Ω) | 3 | one per LED |
+| Active Buzzer (2-pin, + / –) | 1 | + → D5/GPIO14, – → GND (on/off) |
+| RGB LED (4-pin, common cathode) | 1 | R D7/GPIO13, G D0/GPIO16, B D6/GPIO12, common → GND |
+| Resistors (220 Ω) | 3 | one per RGB colour leg (R, G, B) |
 | Breadboard | 1 | — |
 | Jumper Wires | Several | — |
 
@@ -227,7 +225,7 @@ See [`docs/wiring.md`](wiring.md) for the full wiring diagram.
 |------------|----------|
 | ESP32-C3 Super Mini | 1 |
 | MQ-2 Smoke Sensor | 1 |
-| BME280 Temperature Sensor | 1 |
+| DHT11 Temp/Humidity Sensor | 1 |
 | Active Buzzer | 1 |
 | LED | 1 |
 | 18650 Battery | 1 |
@@ -243,7 +241,7 @@ See [`docs/wiring.md`](wiring.md) for the full wiring diagram.
 
 ### Sensors
 - 2 × MQ-2 Smoke Sensors
-- 2 × BME280 Sensors
+- 2 × DHT11 Temp/Humidity Sensors
 
 ### Power
 - 2 × 18650 Batteries
@@ -261,8 +259,8 @@ See [`docs/wiring.md`](wiring.md) for the full wiring diagram.
 - **ESP32 Core** for Arduino (Sensor Nodes)
 - Libraries (install via Library Manager):
   - `Adafruit GFX Library`
-  - `Adafruit SSD1306`
-  - `Adafruit BME280 Library` + `Adafruit Unified Sensor` (nodes)
+  - `Adafruit SSD1306` (master OLED)
+  - `DHT sensor library` + `Adafruit Unified Sensor` (nodes)
 - Built-in cores provide `ESP8266WebServer` / `WebServer`, `ESP8266HTTPClient` /
   `HTTPClient`, and `Wire` — no MQTT client needed for the ESP8266 build.
 
@@ -294,7 +292,7 @@ Each node performs a single `HTTP GET` to the Master per cycle, carrying its
 reading as query parameters, e.g.:
 
 ```http
-GET http://192.168.4.1/api/data?id=NODE_01&smoke=320&temp=42.5&batt=78
+GET http://192.168.4.1/api/data?id=NODE_01&smoke=320&temp=42.5&hum=55
 ```
 
 The Master replies with the evaluated status (`{"status":"WARNING"}`) so the node
@@ -322,7 +320,7 @@ participant Master as ESP8266 Master
 participant OLED as OLED/LEDs/Buzzer
 participant Browser
 
-Node->>Master: HTTP GET /api/data (smoke, temp, batt)
+Node->>Master: HTTP GET /api/data (smoke, temp, hum)
 Master->>Master: Evaluate level (NORMAL/WARNING/CRITICAL)
 Master-->>Node: { "status": "WARNING" }
 Master->>OLED: Update display + drive alarm
@@ -344,7 +342,7 @@ the next reading (`REPORT_INTERVAL_S` in the node's `config.h`).
 Benefits:
 
 - Reduced current consumption
-- Increased battery life
+- Longer runtime on the 18650 cell
 - Lower maintenance requirements
 
 > **ESP8266 nodes:** deep sleep requires a jumper from **D0 (GPIO16) to RST**.
@@ -360,14 +358,17 @@ Nodes wake periodically to:
 - Send data
 - Return to sleep
 
-## Battery Monitoring
+## Humidity Monitoring
 
-Battery voltage is measured and transmitted to the server.
+The DHT11 reports relative humidity alongside temperature; it is transmitted to
+the master with each reading.
 
-Dashboard displays:
+Dashboard / OLED display:
 
-- Battery percentage
-- Low battery warnings
+- Humidity percentage (%RH)
+
+> **Note:** the node is battery powered and rechargeable (18650 + TP4056) but the
+> battery **percentage is not measured** — no ADC voltage divider is fitted.
 
 ---
 
@@ -377,7 +378,7 @@ Dashboard displays:
 
 - Live smoke readings
 - Temperature monitoring
-- Battery percentage
+- Humidity monitoring
 - Node status
 - Alert history
 - Real-time graphs
@@ -391,7 +392,7 @@ Example Response
   "node_id": "NODE_01",
   "smoke": 320,
   "temperature": 42.5,
-  "battery": 78,
+  "humidity": 55,
   "status": "WARNING"
 }
 ```
@@ -403,7 +404,7 @@ GET /                 # live HTML dashboard
 GET /api/status       # overall system summary
 GET /api/nodes        # array of all node readings
 GET /api/register?id=NODE_01            # register a node
-GET /api/data?id=NODE_01&smoke=320&temp=42.5&batt=78   # push a reading
+GET /api/data?id=NODE_01&smoke=320&temp=42.5&hum=55   # push a reading
 ```
 
 `/api/status` example response:
@@ -416,7 +417,7 @@ GET /api/data?id=NODE_01&smoke=320&temp=42.5&batt=78   # push a reading
 
 ```json
 { "nodes": [
-  { "id":"NODE_01", "smoke":320, "temperature":42.5, "battery":78,
+  { "id":"NODE_01", "smoke":320, "temperature":42.5, "humidity":55,
     "status":"WARNING", "online":true, "age":3 }
 ] }
 ```
@@ -477,7 +478,7 @@ The software architecture allows new modules to be added with minimal modificati
 | ESP8266 Main Board (NodeMCU) | 1 |
 | ESP32-C3 Nodes | 2 |
 | MQ-2 Sensors | 2 |
-| BME280 Sensors | 2 |
+| DHT11 Sensors | 2 |
 | OLED Display | 1 |
 | Batteries | 2 |
 | Charging Modules | 2 |

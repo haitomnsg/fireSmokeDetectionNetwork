@@ -1,0 +1,110 @@
+<svg width="100%" viewBox="0 0 780 560" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>ESP32-C3 sensor node wiring diagram</title>
+  <desc>Wiring for the ESP32-C3 Super Mini sensor node: MQ-2 smoke sensor analog out on GPIO1 with its heater on 5V, a DHT11 temperature/humidity sensor DATA line on GPIO4 powered from 3V3, an active buzzer on GPIO3, and a status LED through a 220 ohm resistor on GPIO10. Powered from an 18650 cell via a TP4056 charger (no battery-percentage sensing).</desc>
+  <style>
+    .t  { fill: #1c1c1c; font-family: system-ui, sans-serif; }
+    .ts { fill: #6b6b6b; font-family: system-ui, sans-serif; }
+    .pin{ fill: #1c1c1c; font-family: ui-monospace, monospace; }
+    .board { fill: #fafafa; stroke: #c9c9c9; }
+    .comp  { fill: #fafafa; stroke: #c9c9c9; }
+    .wire  { stroke-width: 2.5; fill: none; }
+    .tab   { fill: #ffffff; stroke: #c9c9c9; }
+  </style>
+
+  <text x="24" y="30" class="t" font-size="18" font-weight="700">ESP32-C3 Sensor Node — Wiring</text>
+  <text x="24" y="50" class="ts" font-size="12">Super Mini · MQ-2 smoke + DHT11 temp/humidity + buzzer + LED + 18650</text>
+
+  <!-- Board -->
+  <rect x="520" y="95" width="190" height="400" rx="12" class="board" stroke-width="2"/>
+  <text x="615" y="120" class="t" font-size="13" font-weight="700" text-anchor="middle">ESP32-C3</text>
+  <text x="615" y="137" class="ts" font-size="11" text-anchor="middle">Super Mini</text>
+  <rect x="560" y="455" width="110" height="26" rx="5" class="tab"/>
+  <text x="615" y="472" class="ts" font-size="11" text-anchor="middle">USB &#9664; 5V power</text>
+
+  <!-- Pin tabs -->
+  <g font-size="11">
+    <rect x="486" y="155" width="34" height="20" class="tab"/><text x="503" y="169" class="pin" font-size="9" text-anchor="middle">GPIO1</text>
+    <rect x="486" y="195" width="34" height="20" class="tab"/><text x="503" y="209" class="pin" font-size="9" text-anchor="middle">GPIO4</text>
+    <rect x="486" y="240" width="34" height="20" class="tab"/><text x="503" y="254" class="pin" font-size="9" text-anchor="middle">GPIO3</text>
+    <rect x="486" y="285" width="34" height="20" class="tab"/><text x="503" y="299" class="pin" font-size="9" text-anchor="middle">GPIO10</text>
+    <rect x="486" y="380" width="34" height="20" class="tab"/><text x="503" y="394" class="pin" font-size="9" text-anchor="middle">5V</text>
+    <rect x="486" y="410" width="34" height="20" class="tab"/><text x="503" y="424" class="pin" font-size="9" text-anchor="middle">3V3</text>
+    <rect x="486" y="440" width="34" height="20" class="tab"/><text x="503" y="454" class="pin" font-size="9" text-anchor="middle">GND</text>
+  </g>
+  <g class="ts" font-size="10" font-family="ui-monospace, monospace">
+    <text x="528" y="169">MQ-2 AO (ADC)</text>
+    <text x="528" y="209">DHT11 DATA</text>
+    <text x="528" y="254">Buzzer</text>
+    <text x="528" y="299">LED</text>
+  </g>
+
+  <!-- Power rails -->
+  <line x1="280" y1="150" x2="280" y2="390" stroke="#f97316" stroke-width="2"/>
+  <line x1="300" y1="150" x2="300" y2="420" stroke="#ef4444" stroke-width="2"/>
+  <line x1="320" y1="150" x2="320" y2="450" stroke="#111111" stroke-width="2"/>
+  <text x="280" y="142" fill="#f97316" font-size="10" text-anchor="middle" font-family="ui-monospace, monospace">5V</text>
+  <text x="300" y="142" fill="#ef4444" font-size="10" text-anchor="middle" font-family="ui-monospace, monospace">3V3</text>
+  <text x="320" y="142" fill="#111111" font-size="10" text-anchor="middle" font-family="ui-monospace, monospace">GND</text>
+  <path d="M280 388 H486" class="wire" stroke="#f97316"/>
+  <path d="M300 418 H486" class="wire" stroke="#ef4444"/>
+  <path d="M320 448 H486" class="wire" stroke="#111111"/>
+
+  <!-- MQ-2 smoke sensor -->
+  <rect x="30" y="150" width="160" height="74" rx="8" class="comp" stroke-width="2"/>
+  <text x="110" y="172" class="t" font-size="12" font-weight="700" text-anchor="middle">MQ-2 Smoke</text>
+  <text x="110" y="188" class="ts" font-size="10" text-anchor="middle">heater needs 5 V</text>
+  <g class="pin" font-size="10">
+    <text x="44" y="210">AO</text><text x="100" y="210">VCC</text><text x="160" y="210">GND</text>
+  </g>
+  <path d="M48 214 V163 H486" class="wire" stroke="#2563eb"/>
+  <path d="M104 214 V200 H280" class="wire" stroke="#f97316"/>
+  <path d="M164 214 V236 H320" class="wire" stroke="#111111"/>
+  <text x="250" y="158" fill="#2563eb" font-size="9" font-family="ui-monospace, monospace">AO &#8594; ADC</text>
+
+  <!-- DHT11 -->
+  <rect x="30" y="244" width="160" height="74" rx="8" class="comp" stroke-width="2"/>
+  <text x="110" y="266" class="t" font-size="12" font-weight="700" text-anchor="middle">DHT11</text>
+  <text x="110" y="282" class="ts" font-size="10" text-anchor="middle">temp + humidity</text>
+  <g class="pin" font-size="10">
+    <text x="40" y="304">DATA</text><text x="100" y="304">VCC</text><text x="160" y="304">GND</text>
+  </g>
+  <path d="M50 308 V205 H486" class="wire" stroke="#a855f7"/>
+  <path d="M104 308 V232 H300" class="wire" stroke="#ef4444"/>
+  <path d="M164 308 V300 H320" class="wire" stroke="#111111"/>
+  <text x="250" y="201" fill="#a855f7" font-size="9" font-family="ui-monospace, monospace">DATA (10k pull-up)</text>
+
+  <!-- Active buzzer -->
+  <rect x="30" y="338" width="150" height="42" rx="8" class="comp" stroke-width="2"/>
+  <text x="105" y="356" class="t" font-size="12" font-weight="700" text-anchor="middle">Active Buzzer</text>
+  <g class="pin" font-size="10"><text x="50" y="374">+</text><text x="120" y="374">&#8211;</text></g>
+  <path d="M52 378 V250 H486" class="wire" stroke="#22c55e"/>
+  <path d="M122 378 V388 H320" class="wire" stroke="#111111"/>
+
+  <!-- Status LED -->
+  <rect x="30" y="396" width="150" height="46" rx="8" class="comp" stroke-width="2"/>
+  <text x="105" y="416" class="t" font-size="12" font-weight="700" text-anchor="middle">Status LED</text>
+  <g class="pin" font-size="10"><text x="46" y="434">+</text><text x="120" y="434">&#8211;</text></g>
+  <circle cx="150" cy="406" r="7" fill="none" stroke="#111" stroke-width="1.2"/><circle cx="150" cy="406" r="3" fill="#eab308"/>
+  <rect x="200" y="290" width="30" height="10" rx="2" fill="none" stroke="#888"/><text x="215" y="286" class="ts" font-size="7" text-anchor="middle">220&#937;</text>
+  <path d="M50 438 V295 H486" class="wire" stroke="#eab308"/>
+  <path d="M122 438 V445 H320" class="wire" stroke="#111111"/>
+
+  <!-- Power note -->
+  <rect x="30" y="455" width="430" height="80" rx="8" class="comp" stroke-width="1"/>
+  <text x="44" y="475" class="t" font-size="11" font-weight="700">Power (recharge only - no level sensing)</text>
+  <g class="ts" font-size="10" font-family="ui-monospace, monospace">
+    <text x="44" y="496">18650 &#9472;&#9658; TP4056 OUT+ &#9472;&#9658; ESP32-C3 5V/VIN  ·  OUT- &#9472;&#9658; GND</text>
+    <text x="44" y="514">Charge over the TP4056 USB port; power switch in series with B+.</text>
+    <text x="44" y="528" class="ts">MQ-2 5 V from a boost converter (e.g. MT3608) for battery use.</text>
+  </g>
+
+  <!-- Legend -->
+  <rect x="520" y="500" width="240" height="40" rx="8" class="comp" stroke-width="1"/>
+  <g font-size="9" class="ts">
+    <line x1="532" y1="514" x2="558" y2="514" stroke="#2563eb" stroke-width="2.5"/><text x="562" y="517">MQ-2 AO</text>
+    <line x1="630" y1="514" x2="656" y2="514" stroke="#a855f7" stroke-width="2.5"/><text x="660" y="517">DHT DATA</text>
+    <line x1="532" y1="530" x2="558" y2="530" stroke="#f97316" stroke-width="2.5"/><text x="562" y="533">5V</text>
+    <line x1="600" y1="530" x2="626" y2="530" stroke="#ef4444" stroke-width="2.5"/><text x="630" y="533">3V3</text>
+    <line x1="668" y1="530" x2="694" y2="530" stroke="#111111" stroke-width="2.5"/><text x="698" y="533">GND</text>
+  </g>
+</svg>

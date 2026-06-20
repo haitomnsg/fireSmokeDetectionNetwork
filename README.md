@@ -4,14 +4,14 @@ A self-contained, low-power IoT fire/smoke monitoring system.
 
 - **Master / Monitoring Station** — `ESP8266` (NodeMCU / Wemos D1 mini). Runs its
   own WiFi access point, an HTTP REST API, a live web dashboard, an OLED display,
-  and status LEDs + buzzer.
-- **Sensor Nodes** — `ESP32-C3 Super Mini` (or ESP8266). Read MQ-2 smoke + BME280
-  temperature, push readings to the master over WiFi, then deep sleep.
+  and an RGB status LED + active buzzer.
+- **Sensor Nodes** — `ESP32-C3 Super Mini` (or ESP8266). Read MQ-2 smoke + DHT11
+  temperature/humidity, push readings to the master over WiFi, then deep sleep.
 
 No router, PC, or MQTT broker is required — the master **is** the server.
 
 ```
-Sensor Node ──WiFi──► ESP8266 Master (AP 192.168.4.1) ──► OLED + LEDs + Buzzer + Web Dashboard
+Sensor Node ──WiFi──► ESP8266 Master (AP 192.168.4.1) ──► OLED + RGB LED + Buzzer + Web Dashboard
 ```
 
 ## Repository layout
@@ -29,8 +29,8 @@ Sensor Node ──WiFi──► ESP8266 Master (AP 192.168.4.1) ──► OLED +
 - Install **ESP8266** and **ESP32** board cores (Boards Manager).
   - ESP8266 URL: `http://arduino.esp8266.com/stable/package_esp8266com_index.json`
 - Install libraries (Library Manager):
-  `Adafruit GFX Library`, `Adafruit SSD1306`, `Adafruit BME280 Library`,
-  `Adafruit Unified Sensor`.
+  `Adafruit GFX Library`, `Adafruit SSD1306` (master OLED),
+  `DHT sensor library` + `Adafruit Unified Sensor` (node DHT11).
 
 ### 2. Flash the Master
 - Open [`FireDetectorMaster/FireDetectorMaster.ino`](FireDetectorMaster/FireDetectorMaster.ino).

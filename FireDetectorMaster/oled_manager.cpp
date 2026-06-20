@@ -9,6 +9,10 @@
 
 static Adafruit_SSD1306 display(OLED_WIDTH, OLED_HEIGHT, &Wire, -1);
 
+// Shift every y-coordinate down past the panel's damaged top rows.
+// Tune the band with OLED_TOP_OFFSET in config.h.
+#define Y(v) ((v) + OLED_TOP_OFFSET)
+
 static bool oledReady = false;
 static int  currentScreen = 0;
 static int  nodeCursor = 0;            // which node detail screen we are on
@@ -30,7 +34,7 @@ void initOLED()
     display.clearDisplay();
     display.setTextColor(SSD1306_WHITE);
     display.setTextSize(1);
-    display.setCursor(0, 0);
+    display.setCursor(0, Y(0));
     display.println(F("Fire & Smoke"));
     display.println(F("Detection Network"));
     display.println();
@@ -51,23 +55,23 @@ static void drawScreen0()
     display.clearDisplay();
 
     display.setTextSize(1);
-    display.setCursor(0, 0);
+    display.setCursor(0, Y(0));
     display.println(F("FIRE MONITOR"));
-    display.drawLine(0, 10, OLED_WIDTH - 1, 10, SSD1306_WHITE);
+    display.drawLine(0, Y(10), OLED_WIDTH - 1, Y(10), SSD1306_WHITE);
 
-    display.setCursor(0, 16);
+    display.setCursor(0, Y(16));
     display.print(F("Nodes : "));
     display.print(onlineCount());
     display.print(F("/"));
     display.println(nodeCount);
 
-    display.setCursor(0, 28);
+    display.setCursor(0, Y(28));
     display.print(F("AP IP : "));
     display.println(WiFi.softAPIP());
 
-    // Big status word
+    // Big status word (nudged up so the 5px shift doesn't clip it)
     display.setTextSize(2);
-    display.setCursor(0, 44);
+    display.setCursor(0, Y(42));
     display.println(level);
 
     display.display();
@@ -81,7 +85,7 @@ static void drawScreen1()
 
     if (nodeCount == 0)
     {
-        display.setCursor(0, 0);
+        display.setCursor(0, Y(0));
         display.println(F("No nodes yet."));
         display.println();
         display.println(F("Waiting for sensor"));
@@ -93,26 +97,26 @@ static void drawScreen1()
     if (nodeCursor >= nodeCount) nodeCursor = 0;
     int i = nodeCursor;
 
-    display.setCursor(0, 0);
+    display.setCursor(0, Y(0));
     display.print(F("NODE: "));
     display.println(nodes[i].id);
-    display.drawLine(0, 10, OLED_WIDTH - 1, 10, SSD1306_WHITE);
+    display.drawLine(0, Y(10), OLED_WIDTH - 1, Y(10), SSD1306_WHITE);
 
-    display.setCursor(0, 16);
+    display.setCursor(0, Y(15));
     display.print(F("Smoke : "));
     display.println(nodes[i].smoke);
 
-    display.setCursor(0, 28);
+    display.setCursor(0, Y(27));
     display.print(F("Temp  : "));
     display.print(nodes[i].temperature, 1);
     display.println(F(" C"));
 
-    display.setCursor(0, 40);
-    display.print(F("Batt  : "));
-    display.print(nodes[i].battery);
+    display.setCursor(0, Y(39));
+    display.print(F("Humid : "));
+    display.print(nodes[i].humidity, 0);
     display.println(F(" %"));
 
-    display.setCursor(0, 52);
+    display.setCursor(0, Y(51));
     display.print(F("State : "));
     display.println(nodeStatus(i));
 
@@ -131,7 +135,7 @@ static void drawScreen2()
     if (level == LEVEL_NORMAL)
     {
         display.setTextSize(1);
-        display.setCursor(0, 0);
+        display.setCursor(0, Y(0));
         display.println(F("All clear."));
         display.println();
         display.println(F("No active alerts."));
@@ -140,11 +144,11 @@ static void drawScreen2()
     }
 
     display.setTextSize(2);
-    display.setCursor(0, 6);
+    display.setCursor(0, Y(6));
     display.println(level == LEVEL_CRITICAL ? F("!! FIRE") : F("WARNING"));
 
     display.setTextSize(1);
-    display.setCursor(0, 40);
+    display.setCursor(0, Y(40));
     // list which nodes are in alert
     for (int i = 0; i < nodeCount; i++)
     {

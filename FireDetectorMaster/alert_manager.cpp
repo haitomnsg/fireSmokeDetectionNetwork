@@ -10,19 +10,35 @@ static const unsigned long CRIT_ON  = 400,  CRIT_OFF  = 200;    // urgent beep
 static unsigned long lastToggle = 0;
 static bool buzzerOn = false;
 
-void initAlerts()
-{
-    pinMode(LED_GREEN,  OUTPUT);
-    pinMode(LED_YELLOW, OUTPUT);
-    pinMode(LED_RED,    OUTPUT);
-    pinMode(BUZZER_PIN, OUTPUT);
+// On a common-anode LED the channels are active-LOW, so we invert the level.
+#if RGB_COMMON_ANODE
+  #define COLOR_ON  LOW
+  #define COLOR_OFF HIGH
+#else
+  #define COLOR_ON  HIGH
+  #define COLOR_OFF LOW
+#endif
 
-    digitalWrite(LED_GREEN,  LOW);
-    digitalWrite(LED_YELLOW, LOW);
-    digitalWrite(LED_RED,    LOW);
-    digitalWrite(BUZZER_PIN, LOW);
+// Light the requested colour on the single RGB LED.
+static void setColor(bool r, bool g, bool b)
+{
+    digitalWrite(RGB_R, r ? COLOR_ON : COLOR_OFF);
+    digitalWrite(RGB_G, g ? COLOR_ON : COLOR_OFF);
+    digitalWrite(RGB_B, b ? COLOR_ON : COLOR_OFF);
 }
 
+void initAlerts()
+{
+    pinMode(RGB_R, OUTPUT);
+    pinMode(RGB_G, OUTPUT);
+    pinMode(RGB_B, OUTPUT);
+    pinMode(BUZZER_PIN, OUTPUT);
+
+    setColor(false, false, false);        // all channels off
+    digitalWrite(BUZZER_PIN, LOW);         // active buzzer silent
+}
+
+// Active buzzer: a steady HIGH sounds it, LOW silences it.
 static void setBuzzer(bool on)
 {
     buzzerOn = on;
@@ -33,12 +49,15 @@ void updateAlerts()
 {
     int level = worstLevel();
 
-    // --- LEDs: one solid LED per level -------------------------------------
-    digitalWrite(LED_GREEN,  level == LEVEL_NORMAL);
-    digitalWrite(LED_YELLOW, level == LEVEL_WARNING);
-    digitalWrite(LED_RED,    level == LEVEL_CRITICAL);
+    // --- RGB LED: one colour per level -------------------------------------
+    //   NORMAL  -> green
+    //   WARNING -> yellow (red + green)
+    //   CRITICAL-> red
+    setColor(level != LEVEL_NORMAL,                       // R on for warning+critical
+             level != LEVEL_CRITICAL,                     // G on for normal+warning
+             false);                                      // B unused
 
-    // --- Buzzer: silent when normal, chirping otherwise --------------------
+    // --- Buzzer: silent when normal, tone otherwise ------------------------
     if (level == LEVEL_NORMAL)
     {
         if (buzzerOn) setBuzzer(false);

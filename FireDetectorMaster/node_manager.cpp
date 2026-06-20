@@ -18,20 +18,20 @@ int registerNode(String id)
     nodes[i].id          = id;
     nodes[i].smoke       = 0;
     nodes[i].temperature = 0.0;
-    nodes[i].battery     = 0;
+    nodes[i].humidity    = 0.0;
     nodes[i].online      = true;
     nodes[i].lastSeen    = millis();
     return i;
 }
 
-int updateNodeData(String id, int smoke, float temperature, int battery)
+int updateNodeData(String id, int smoke, float temperature, float humidity)
 {
     int i = registerNode(id);
     if (i == -1) return -1;
 
     nodes[i].smoke       = smoke;
     nodes[i].temperature = temperature;
-    nodes[i].battery     = battery;
+    nodes[i].humidity    = humidity;
     nodes[i].online      = true;
     nodes[i].lastSeen    = millis();
     return i;
@@ -123,7 +123,7 @@ String nodesToJson()
         json += "\"id\":\""          + nodes[i].id + "\",";
         json += "\"smoke\":"         + String(nodes[i].smoke) + ",";
         json += "\"temperature\":"   + String(nodes[i].temperature, 1) + ",";
-        json += "\"battery\":"       + String(nodes[i].battery) + ",";
+        json += "\"humidity\":"      + String(nodes[i].humidity, 0) + ",";
         json += "\"status\":\""      + nodeStatus(i) + "\",";
         json += "\"online\":"        + String(nodes[i].online ? "true" : "false") + ",";
         json += "\"age\":"           + String((millis() - nodes[i].lastSeen) / 1000);
