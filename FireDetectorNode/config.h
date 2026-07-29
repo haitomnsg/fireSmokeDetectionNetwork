@@ -22,7 +22,11 @@
 #define MASTER_PORT        80
 
 // ---- Reporting / sleep ----------------------------------------------
-#define REPORT_INTERVAL_S  20                // wake -> read -> send every N s
+// A lighter only holds the MQ-2 above the alarm line for ~10 s, so the
+// node has to look more often than that or it will sleep straight
+// through the event. 10 s sleep + ~5 s awake = a look roughly every 15 s.
+// Raise this back to 20-30 for longer battery life once you've demoed it.
+#define REPORT_INTERVAL_S  10                // wake -> read -> send every N s
 #define WIFI_TIMEOUT_MS    10000             // give up joining AP after this
 
 // ---- Smoke scaling ---------------------------------------------------
@@ -30,8 +34,44 @@
 // independent of the board's ADC resolution.
 #define SMOKE_SCALE_MAX    1000
 
+// ---- MQ-2 calibration (per sensor!) ----------------------------------
+// Every MQ-2 sits at a different resting level, so a fixed threshold on
+// the raw reading is either deaf or permanently screaming. Instead the
+// raw value is turned into a baseline-relative 0..1000 "smoke index":
+//
+//     index = (scaled - SMOKE_BASELINE) / SMOKE_SPAN * 1000
+//
+//   SMOKE_BASELINE - what THIS sensor reads in clean air
+//   SMOKE_SPAN     - how far above that counts as full scale
+//
+// Run SmokeCalibration/SmokeCalibration.ino on the node board and paste
+// the two numbers it prints here. See docs/calibration.md.
+// Measured 2026-07-29 on NODE_01's sensor:
+//   clean air  mean 293.6  (sd 4.75, noise band 29.2)
+//   lighter    peak 702.8  (+409 above baseline)
+// => WARNING at scaled 417 (+42%), CRITICAL at scaled 540 (+84%).
+//    Clean-air noise lands at index 71 - nowhere near the 300 warning line.
+#define SMOKE_BASELINE     294               // <-- from the calibration sketch
+#define SMOKE_SPAN         409               // <-- from the calibration sketch
+
+// ADC reads averaged per measurement (kills single-sample jitter).
+#define SMOKE_SAMPLES      16
+
+// The node is asleep most of the time, so a short lighter puff can fall
+// entirely between two wakes. While awake it watches the MQ-2 for this
+// long and reports the HIGHEST reading, which widens the window a node
+// can catch an event in.
+#define SMOKE_WATCH_MS     2000
+
+// A cold MQ-2 reads sky-high until its heater settles, which would fire
+// the buzzer the moment the battery is connected. On a power-on boot the
+// node waits this long before its first reading; on a deep-sleep wake it
+// doesn't (the heater never stopped).
+#define MQ2_WARMUP_MS      60000UL
+
 // ---- Local danger thresholds (for the node's own buzzer) -------------
-// Keep in sync with the master (config.h) for consistent behaviour.
+// Applied to the calibrated index above, so keep them in sync with the
+// master (config.h) for consistent behaviour.
 #define SMOKE_CRIT_LOCAL   600
 #define TEMP_CRIT_LOCAL    60.0
 

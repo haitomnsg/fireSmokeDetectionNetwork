@@ -18,6 +18,9 @@
   #include <ESP8266WiFi.h>
   #include <ESP8266HTTPClient.h>
   #include <WiFiClient.h>
+  extern "C" {
+    #include "user_interface.h"    // REASON_DEEP_SLEEP_AWAKE
+  }
 #endif
 
 DHT dht(DHT_PIN, DHT_TYPE);
@@ -38,6 +41,15 @@ void setup()
 
     dht.begin();
     delay(50);   // DHT11 needs a moment after power-up before the first read
+
+    // --- 0. Let the MQ-2 heater settle on a cold start ---------------------
+    if (isColdBoot())
+    {
+        Serial.printf("Cold boot: MQ-2 warm-up %lu s\n", MQ2_WARMUP_MS / 1000UL);
+        digitalWrite(LED_PIN, HIGH);          // LED steady = warming up
+        delay(MQ2_WARMUP_MS);
+        digitalWrite(LED_PIN, LOW);
+    }
 
     // --- 1. Read sensors ---------------------------------------------------
     int   smoke = readSmoke();
@@ -87,12 +99,51 @@ void loop()
 // ---------------------------------------------------------------------------
 //  Sensor reads
 // ---------------------------------------------------------------------------
+// Returns the calibrated 0..1000 smoke index (see SMOKE_BASELINE /
+// SMOKE_SPAN in config.h). Clean air reads ~0, a lighter reads 600+.
+//
+// Watches the sensor for SMOKE_WATCH_MS and keeps the highest reading:
+// the MQ-2 rises and falls over seconds, and a single snapshot taken at
+// the wrong instant would miss the whole event.
 int readSmoke()
 {
-    long raw = analogRead(MQ2_PIN);
-    long scaled = (raw * SMOKE_SCALE_MAX) / (long)ADC_MAX;
-    if (scaled > SMOKE_SCALE_MAX) scaled = SMOKE_SCALE_MAX;
-    return (int)scaled;
+    long peak = 0;
+    unsigned long start = millis();
+
+    do
+    {
+        long sum = 0;
+        for (uint8_t i = 0; i < SMOKE_SAMPLES; i++)
+        {
+            sum += analogRead(MQ2_PIN);
+            delay(2);
+        }
+        long raw    = sum / SMOKE_SAMPLES;
+        long scaled = (raw * SMOKE_SCALE_MAX) / (long)ADC_MAX;
+        if (scaled > peak) peak = scaled;
+        delay(50);
+    }
+    while (millis() - start < SMOKE_WATCH_MS);
+
+    long index = ((peak - SMOKE_BASELINE) * SMOKE_SCALE_MAX) / SMOKE_SPAN;
+    if (index < 0)               index = 0;
+    if (index > SMOKE_SCALE_MAX) index = SMOKE_SCALE_MAX;
+
+    Serial.printf("MQ-2 peak scaled=%ld -> index=%ld (baseline %d, span %d)\n",
+                  peak, index, SMOKE_BASELINE, SMOKE_SPAN);
+    return (int)index;
+}
+
+// True only on a real power-on / reset, not on a deep-sleep wake.
+bool isColdBoot()
+{
+#if defined(ESP32)
+    return esp_sleep_get_wakeup_cause() != ESP_SLEEP_WAKEUP_TIMER;
+#elif defined(ESP8266)
+    return ESP.getResetInfoPtr()->reason != REASON_DEEP_SLEEP_AWAKE;
+#else
+    return true;
+#endif
 }
 
 // ---------------------------------------------------------------------------
