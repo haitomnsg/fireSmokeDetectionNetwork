@@ -22,9 +22,9 @@ This guide covers the **ESP8266 build** of the project.
 | OLED SSD1306      | SCL    | D1          | 5     | I²C clock                      |
 | OLED SSD1306      | VCC    | 3V3         | —     | 3.3 V                          |
 | OLED SSD1306      | GND    | GND         | —     |                                |
-| RGB LED           | R      | D7          | 13    | red channel → 220 Ω → pin      |
-| RGB LED           | G      | D0          | 16    | green channel → 220 Ω → pin    |
-| RGB LED           | B      | D6          | 12    | blue channel → 220 Ω → pin     |
+| RGB LED           | R      | D7          | 13    | red channel, driven direct     |
+| RGB LED           | G      | D0          | 16    | green channel, driven direct   |
+| RGB LED           | B      | D6          | 12    | blue channel, driven direct    |
 | RGB LED           | common | GND         | —     | common **cathode** → GND       |
 | Active buzzer     | +      | D5          | 14    | on/off (D8 was unreliable here)|
 | Active buzzer     | –      | GND         | —     | 2-pin buzzer                   |
@@ -37,9 +37,9 @@ This guide covers the **ESP8266 build** of the project.
    OLED SDA ──────┤ D2 (GPIO4)        3V3 ├────── OLED VCC
    OLED SCL ──────┤ D1 (GPIO5)        GND ├────── common GND rail
                   │                          │
- RGB LED  R ─[220Ω]──┤ D7 (GPIO13)           │
- RGB LED  G ─[220Ω]──┤ D0 (GPIO16)           │
- RGB LED  B ─[220Ω]──┤ D6 (GPIO12)           │
+ RGB LED  R ──────────┤ D7 (GPIO13)           │
+ RGB LED  G ──────────┤ D0 (GPIO16)           │
+ RGB LED  B ──────────┤ D6 (GPIO12)           │
  RGB common ─────────────────── GND          │
    Buzzer + ─────────┤ D5 (GPIO14)           │
    Buzzer – ─────────────────── GND          │
@@ -47,7 +47,7 @@ This guide covers the **ESP8266 build** of the project.
                   │   USB  ◄── 5 V power     │
                   └───────────────────────────┘
 
-  RGB LED: common-CATHODE — common pin → GND, each colour → 220Ω → its GPIO.
+  RGB LED: common-CATHODE — common pin → GND, each colour leg → its GPIO direct.
            A colour lights when its GPIO is HIGH (green=normal,
            yellow=red+green=warning, red=critical).
   OLED:    I²C device, address 0x3C (some boards 0x3D).
@@ -79,10 +79,10 @@ This guide covers the **ESP8266 build** of the project.
 | DHT11             | VCC    | 3V3  | 3.3 V                                |
 | DHT11             | GND    | GND  |                                      |
 | Buzzer            | I/O    | 3    | local alarm                          |
-| Status LED        | +      | 10   | 220 Ω to GND                         |
 
-> The node is **battery powered + rechargeable** via the TP4056, but it does
-> **not** measure battery percentage (no ADC divider needed).
+> The node runs from a **replaceable 18650 cell** — there is no on-board
+> charger and no battery-percentage sensing. When a cell runs down, swap it;
+> the node cold-boots, warms the MQ-2 and rejoins the master by itself.
 
 ### Connection diagram
 
@@ -92,25 +92,28 @@ This guide covers the **ESP8266 build** of the project.
   MQ-2 AO ────────┤ GPIO1 (ADC)         5V ├──── MQ-2 VCC
  DHT11 DATA ──────┤ GPIO4              3V3 ├──── DHT11 VCC / MQ-2 logic
    Buzzer ────────┤ GPIO3              GND ├──── common GND
-  LED ─[220Ω]─────┤ GPIO10                   │
                   └───────────────────────────┘
 
   DHT11: 3-pin modules already include the 10 kΩ pull-up on DATA. With a
          bare 4-pin DHT11, add a 10 kΩ resistor from DATA to VCC.
 ```
 
-### Power (TP4056 + 18650)
+### Power (18650 in a holder)
 
 ```
-  18650 ─┬─ B+ ─┐                  ┌─ OUT+ ─┬─► ESP32-C3 5V / VIN
-         │      │  TP4056 module   │        └─► MQ-2 VCC (5V)*
-         └─ B- ─┘                  └─ OUT- ─── common GND
+  18650 holder ─┬─ + ──────────► ESP32-C3 5V / VIN
+                │               └────────────► MQ-2 VCC (5V)*
+                └─ − ─────────────────────────── common GND
 
   *MQ-2 needs ~5 V for its heater. A bare 18650 is ~3.7-4.2 V, which is
    marginal. For reliable smoke sensing, power MQ-2 from USB 5 V during
    testing, or add a boost converter to 5 V.
 
-  Power switch: in series with the battery B+ line (or TP4056 OUT+).
+  There is no power switch and no charging circuit on the node. The cell
+  is a consumable:
+  when it goes flat the node simply stops reporting and the master marks
+  it OFFLINE after 30 s. Drop in a charged cell and it comes back on its
+  own — no button, no re-pairing, no master-side change.
 ```
 
 ---
@@ -125,7 +128,6 @@ auto-detects the board.
 | MQ-2 smoke sensor | A0     | A0          | —    | single ADC                    |
 | DHT11             | DATA   | D2          | 4    | single-wire (10 kΩ pull-up)   |
 | Buzzer            | I/O    | D5          | 14   |                               |
-| Status LED        | +      | D6          | 12   | 220 Ω to GND                  |
 | **Deep-sleep**    | wake   | D0 → RST    | 16   | **jumper D0 to RST**          |
 
 ### Important ESP8266 node notes

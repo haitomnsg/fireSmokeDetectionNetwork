@@ -1,6 +1,6 @@
 <svg width="100%" viewBox="0 0 780 560" role="img" xmlns="http://www.w3.org/2000/svg">
   <title>ESP8266 Master wiring diagram</title>
-  <desc>Wiring for the ESP8266 NodeMCU master: SSD1306 OLED on I2C (D2/D1), one common-cathode RGB LED with R/G/B through 220 ohm resistors on D7/D0/D6 and its common pin to GND, and an active buzzer on D5 with its minus pin to GND.</desc>
+  <desc>Wiring for the ESP8266 NodeMCU master: SSD1306 OLED on I2C (D2/D1), one common-cathode RGB LED with R/G/B driven directly from D7/D0/D6 and its common pin to GND, and an active buzzer on D5 with its minus pin to GND.</desc>
   <style>
     .t  { fill: #1c1c1c; font-family: system-ui, sans-serif; }
     .ts { fill: #6b6b6b; font-family: system-ui, sans-serif; }
@@ -74,9 +74,6 @@
   <path d="M72 322 V256 H486" class="wire" stroke="#22c55e"/>
   <path d="M102 322 V262 H486" class="wire" stroke="#3b82f6"/>
   <path d="M128 322 V330 H320" class="wire" stroke="#111111"/>
-  <rect x="200" y="244" width="30" height="10" rx="2" fill="none" stroke="#888"/><text x="215" y="240" class="ts" font-size="7" text-anchor="middle">220&#937;</text>
-  <rect x="232" y="250" width="30" height="10" rx="2" fill="none" stroke="#888"/><text x="247" y="246" class="ts" font-size="7" text-anchor="middle">220&#937;</text>
-  <rect x="264" y="256" width="30" height="10" rx="2" fill="none" stroke="#888"/><text x="279" y="252" class="ts" font-size="7" text-anchor="middle">220&#937;</text>
 
   <!-- Active buzzer: 2 pins -->
   <rect x="30" y="352" width="150" height="42" rx="8" class="comp" stroke-width="2"/>
@@ -94,6 +91,6 @@
     <line x1="44" y1="486" x2="74" y2="486" stroke="#22c55e" stroke-width="2.5"/><text x="80" y="490">LED G</text>
     <line x1="160" y1="486" x2="190" y2="486" stroke="#ef4444" stroke-width="2.5"/><text x="196" y="490">3V3 / LED R</text>
     <line x1="280" y1="486" x2="310" y2="486" stroke="#111111" stroke-width="2.5"/><text x="316" y="490">GND (common)</text>
-    <text x="44" y="514" font-size="10">RGB LED: each colour &#8594; 220&#937; &#8594; GPIO · common &#8594; GND.  Buzzer + &#8594; D5, &#8211; &#8594; GND.</text>
+    <text x="44" y="514" font-size="10">RGB LED: each colour &#8594; its GPIO direct · common &#8594; GND.  Buzzer + &#8594; D5, &#8211; &#8594; GND.</text>
   </g>
 </svg>

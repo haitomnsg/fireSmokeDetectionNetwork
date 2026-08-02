@@ -30,10 +30,9 @@ the same type or mixed (e.g. ESP8266 master + ESP32-C3 slave).
 | 2 | OLED display SSD1306 0.96" I²C | 1 | address 0x3C |
 | 3 | Active buzzer (2-pin, + / –) | 1 | on/off alarm — driven by digitalWrite on D5 |
 | 4 | RGB LED (4-pin, common cathode) | 1 | one LED shows green / yellow / red |
-| 5 | Resistor 220 Ω | 3 | one per RGB colour leg (R, G, B) |
-| 6 | Breadboard (half-size) | 1 | |
-| 7 | Jumper wires (M–M / M–F) | ~15 | |
-| 8 | USB cable + 5 V supply (phone charger / power bank) | 1 | master stays powered, no battery |
+| 5 | Breadboard (half-size) | 1 | |
+| 6 | Jumper wires (M–M / M–F) | ~15 | |
+| 7 | USB cable + 5 V supply (phone charger / power bank) | 1 | master stays powered, no battery |
 
 ---
 
@@ -45,14 +44,10 @@ the same type or mixed (e.g. ESP8266 master + ESP32-C3 slave).
 | 2 | MQ-2 smoke / gas sensor module | 1 | needs ~5 V heater |
 | 3 | DHT11 temperature/humidity sensor | 1 | single-wire digital; 3-pin module has built-in pull-up |
 | 4 | Active buzzer (3-pin module) | 1 | local alarm |
-| 5 | LED (any colour) | 1 | status / alarm indicator |
-| 6 | Resistor 220 Ω | 1 | for the LED |
-| 7 | 18650 Li-ion cell | 1 | battery power |
-| 8 | 18650 battery holder | 1 | |
-| 9 | TP4056 charging module (with protection) | 1 | USB charging |
-| 10 | Power switch (slide / toggle) | 1 | on/off |
-| 11 | Breadboard (mini) | 1 | |
-| 12 | Jumper wires (M–M / M–F) | ~12 | |
+| 5 | 18650 Li-ion cell | 1 | battery power — **replaceable, not charged in place** |
+| 6 | 18650 battery holder | 1 | so the cell can be swapped without desoldering |
+| 7 | Breadboard (mini) | 1 | |
+| 8 | Jumper wires (M–M / M–F) | ~12 | |
 
 ### Optional (recommended) for the slave
 
@@ -83,11 +78,7 @@ the same type or mixed (e.g. ESP8266 master + ESP32-C3 slave).
 | Active buzzer (master) | 1 |
 | Active buzzer (slave) | 1 |
 | RGB LED (master) | 1 |
-| LEDs (slave) | 1 |
-| Resistor 220 Ω | 4 (3 master RGB legs + 1 slave) |
 | 18650 cell + holder | 1 + 1 |
-| TP4056 module | 1 |
-| Power switch | 1 |
 | Breadboard | 2 |
 | Jumper wires | ~30 |
 | 5 V supply / power bank | 1 |
@@ -97,10 +88,13 @@ the same type or mixed (e.g. ESP8266 master + ESP32-C3 slave).
 ### Notes
 - **MQ-2 needs ~5 V** for its heater. Power it from USB 5 V while testing, or add
   the MT3608 boost converter for battery operation.
-- **LEDs** always go through a 220 Ω resistor (long leg → resistor → GPIO).
+- **LEDs**: only the master has any. Its RGB legs are driven straight from the
+  GPIOs on this build — no series resistors are fitted. The node has no LED at all.
 - **OLED** is I²C, address `0x3C` (a few boards are `0x3D`).
-- The node is **battery powered and rechargeable** (18650 + TP4056) but does
-  **not** report battery percentage — no voltage divider is used.
+- The node runs from a **replaceable 18650** — no charger module, no charging
+  port, and no battery-percentage reporting (no voltage divider is used).
+  Maintenance is "swap the cell every so often"; the node cold-boots, warms the
+  MQ-2 and rejoins the master unattended.
 - On **ESP8266 slaves**, deep sleep needs a **D0 → RST** jumper. ESP32/ESP32-C3
   don't have this limit.
 - Pin connections for every part: see [`wiring.md`](wiring.md).

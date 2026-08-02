@@ -35,20 +35,18 @@ void setup()
     Serial.println(NODE_ID);
 
     pinMode(BUZZER_PIN, OUTPUT);
-    pinMode(LED_PIN,    OUTPUT);
     digitalWrite(BUZZER_PIN, LOW);
-    digitalWrite(LED_PIN,    LOW);
 
     dht.begin();
     delay(50);   // DHT11 needs a moment after power-up before the first read
 
     // --- 0. Let the MQ-2 heater settle on a cold start ---------------------
+    // A fresh battery lands here: the node warms up, then rejoins the master
+    // on its own. Nothing has to be pressed or reconfigured.
     if (isColdBoot())
     {
         Serial.printf("Cold boot: MQ-2 warm-up %lu s\n", MQ2_WARMUP_MS / 1000UL);
-        digitalWrite(LED_PIN, HIGH);          // LED steady = warming up
         delay(MQ2_WARMUP_MS);
-        digitalWrite(LED_PIN, LOW);
     }
 
     // --- 1. Read sensors ---------------------------------------------------
@@ -61,7 +59,7 @@ void setup()
 
     Serial.printf("smoke=%d  temp=%.1f C  hum=%.0f%%\n", smoke, temp, hum);
 
-    // --- 2. Local danger -> buzzer + LED ----------------------------------
+    // --- 2. Local danger -> buzzer ----------------------------------------
     bool danger = (smoke >= SMOKE_CRIT_LOCAL) || (temp >= TEMP_CRIT_LOCAL);
     if (danger)
     {
@@ -69,10 +67,8 @@ void setup()
         for (int i = 0; i < 5; i++)            // ~2.5 s of alarm before sleep
         {
             digitalWrite(BUZZER_PIN, HIGH);
-            digitalWrite(LED_PIN,    HIGH);
             delay(250);
             digitalWrite(BUZZER_PIN, LOW);
-            digitalWrite(LED_PIN,    LOW);
             delay(250);
         }
     }

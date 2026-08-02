@@ -1,6 +1,6 @@
 <svg width="100%" viewBox="0 0 780 560" role="img" xmlns="http://www.w3.org/2000/svg">
   <title>ESP32-C3 sensor node wiring diagram</title>
-  <desc>Wiring for the ESP32-C3 Super Mini sensor node: MQ-2 smoke sensor analog out on GPIO1 with its heater on 5V, a DHT11 temperature/humidity sensor DATA line on GPIO4 powered from 3V3, an active buzzer on GPIO3, and a status LED through a 220 ohm resistor on GPIO10. Powered from an 18650 cell via a TP4056 charger (no battery-percentage sensing).</desc>
+  <desc>Wiring for the ESP32-C3 Super Mini sensor node: MQ-2 smoke sensor analog out on GPIO1 with its heater on 5V, a DHT11 temperature/humidity sensor DATA line on GPIO4 powered from 3V3, and an active buzzer on GPIO3. Powered from a replaceable 18650 cell in a holder, with no power switch, no charger module and no battery-percentage sensing.</desc>
   <style>
     .t  { fill: #1c1c1c; font-family: system-ui, sans-serif; }
     .ts { fill: #6b6b6b; font-family: system-ui, sans-serif; }
@@ -12,7 +12,7 @@
   </style>
 
   <text x="24" y="30" class="t" font-size="18" font-weight="700">ESP32-C3 Sensor Node — Wiring</text>
-  <text x="24" y="50" class="ts" font-size="12">Super Mini · MQ-2 smoke + DHT11 temp/humidity + buzzer + LED + 18650</text>
+  <text x="24" y="50" class="ts" font-size="12">Super Mini · MQ-2 smoke + DHT11 temp/humidity + buzzer + replaceable 18650</text>
 
   <!-- Board -->
   <rect x="520" y="95" width="190" height="400" rx="12" class="board" stroke-width="2"/>
@@ -26,7 +26,6 @@
     <rect x="486" y="155" width="34" height="20" class="tab"/><text x="503" y="169" class="pin" font-size="9" text-anchor="middle">GPIO1</text>
     <rect x="486" y="195" width="34" height="20" class="tab"/><text x="503" y="209" class="pin" font-size="9" text-anchor="middle">GPIO4</text>
     <rect x="486" y="240" width="34" height="20" class="tab"/><text x="503" y="254" class="pin" font-size="9" text-anchor="middle">GPIO3</text>
-    <rect x="486" y="285" width="34" height="20" class="tab"/><text x="503" y="299" class="pin" font-size="9" text-anchor="middle">GPIO10</text>
     <rect x="486" y="380" width="34" height="20" class="tab"/><text x="503" y="394" class="pin" font-size="9" text-anchor="middle">5V</text>
     <rect x="486" y="410" width="34" height="20" class="tab"/><text x="503" y="424" class="pin" font-size="9" text-anchor="middle">3V3</text>
     <rect x="486" y="440" width="34" height="20" class="tab"/><text x="503" y="454" class="pin" font-size="9" text-anchor="middle">GND</text>
@@ -35,7 +34,6 @@
     <text x="528" y="169">MQ-2 AO (ADC)</text>
     <text x="528" y="209">DHT11 DATA</text>
     <text x="528" y="254">Buzzer</text>
-    <text x="528" y="299">LED</text>
   </g>
 
   <!-- Power rails -->
@@ -80,22 +78,14 @@
   <path d="M52 378 V250 H486" class="wire" stroke="#22c55e"/>
   <path d="M122 378 V388 H320" class="wire" stroke="#111111"/>
 
-  <!-- Status LED -->
-  <rect x="30" y="396" width="150" height="46" rx="8" class="comp" stroke-width="2"/>
-  <text x="105" y="416" class="t" font-size="12" font-weight="700" text-anchor="middle">Status LED</text>
-  <g class="pin" font-size="10"><text x="46" y="434">+</text><text x="120" y="434">&#8211;</text></g>
-  <circle cx="150" cy="406" r="7" fill="none" stroke="#111" stroke-width="1.2"/><circle cx="150" cy="406" r="3" fill="#eab308"/>
-  <rect x="200" y="290" width="30" height="10" rx="2" fill="none" stroke="#888"/><text x="215" y="286" class="ts" font-size="7" text-anchor="middle">220&#937;</text>
-  <path d="M50 438 V295 H486" class="wire" stroke="#eab308"/>
-  <path d="M122 438 V445 H320" class="wire" stroke="#111111"/>
-
   <!-- Power note -->
-  <rect x="30" y="455" width="430" height="80" rx="8" class="comp" stroke-width="1"/>
-  <text x="44" y="475" class="t" font-size="11" font-weight="700">Power (recharge only - no level sensing)</text>
+  <rect x="30" y="452" width="430" height="92" rx="8" class="comp" stroke-width="1"/>
+  <text x="44" y="470" class="t" font-size="11" font-weight="700">Power (replaceable cell - no charger, no level sensing)</text>
   <g class="ts" font-size="10" font-family="ui-monospace, monospace">
-    <text x="44" y="496">18650 &#9472;&#9658; TP4056 OUT+ &#9472;&#9658; ESP32-C3 5V/VIN  ·  OUT- &#9472;&#9658; GND</text>
-    <text x="44" y="514">Charge over the TP4056 USB port; power switch in series with B+.</text>
-    <text x="44" y="528" class="ts">MQ-2 5 V from a boost converter (e.g. MT3608) for battery use.</text>
+    <text x="44" y="489">18650 holder + &#9472;&#9658; ESP32-C3 5V/VIN  ·  &#8722; &#9472;&#9658; GND</text>
+    <text x="44" y="505">Flat cell &#8594; master shows OFFLINE after 30 s. Swap the cell and the</text>
+    <text x="44" y="519">node warms up and rejoins by itself - nothing to press or set up.</text>
+    <text x="44" y="535">MQ-2 5 V from a boost converter (e.g. MT3608) for battery use.</text>
   </g>
 
   <!-- Legend -->

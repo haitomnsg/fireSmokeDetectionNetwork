@@ -28,7 +28,7 @@
 
     <p class="tag" data-anim="up" style="transition-delay:.45s">
       A self-contained, low-power wireless sensor network that detects smoke and
-      abnormal heat across multiple rooms &mdash; with no router, no PC and no
+      abnormal heat across multiple rooms &#8211; with no router, no PC and no
       cloud service anywhere in the loop.
     </p>
 
@@ -37,6 +37,9 @@
         <div class="l">Presented by</div>
         <!-- ▼▼ EDIT THIS LINE WITH YOUR NAMES ▼▼ -->
         <div class="v">Ashish Gupta</div>
+        <div class="v">Bishesh Marasini</div>
+        <div class="v">Shova Gelal</div>
+        <div class="v">Bhawana Ojha</div>
       </div>
       <div>
         <div class="l">Platform</div>
@@ -44,7 +47,7 @@
       </div>
       <div>
         <div class="l">Build</div>
-        <div class="v">v1.1 &mdash; HTTP over SoftAP</div>
+        <div class="v">v1.1 &#8211; HTTP over SoftAP</div>
       </div>
     </div>
   </div>
@@ -57,7 +60,7 @@
       <div class="kicker" data-anim="down">Contents</div>
       <h2 class="head" data-anim="up" style="transition-delay:.08s">What we<br>built, and<br>how it works.</h2>
       <p class="body" data-anim="up" style="transition-delay:.16s">
-        Six parts &mdash; from the gap in existing fire alarms, through the
+        Six parts &#8211; from the gap in existing fire alarms, through the
         circuit and the firmware, to a working live demo.
       </p>
     </div>
@@ -84,7 +87,7 @@
     <h2 data-anim="up" style="transition-delay:.12s">The Problem</h2>
     <p data-anim="up" style="transition-delay:.22s">
       Detection is rarely the hard part. Getting detection <em>everywhere</em>,
-      cheaply, and knowing about it <em>immediately</em> &mdash; that is the hard part.
+      cheaply, and knowing about it <em>immediately</em> &#8211; that is the hard part.
     </p>
   </div>
 </section>
@@ -120,7 +123,7 @@
   <p class="lede" data-anim="up" style="transition-delay:.14s; max-width:74ch">
     Battery-powered sensor nodes wake on a timer, read smoke and temperature, push the reading
     over WiFi, and go back to sleep. The master board <em>is</em> the access point, the database,
-    the API and the dashboard &mdash; all in 80&nbsp;KB of firmware.
+    the API and the dashboard &#8211; all in 80&nbsp;KB of firmware.
   </p>
 
   <div class="cards3" style="margin-top:44px">
@@ -137,7 +140,7 @@
       <hr class="rule" style="margin:18px 0 14px">
       <p class="body" style="margin:0; font-size:15px">
         Nodes spend most of their life in deep sleep. Awake only to read, transmit
-        and confirm &mdash; roughly a fifth of the time.
+        and confirm &#8211; roughly a fifth of the time.
       </p>
     </div>
     <div class="panel accent" data-anim="rise" style="transition-delay:.40s">
@@ -145,7 +148,7 @@
       <hr class="rule" style="margin:18px 0 14px">
       <p class="body" style="margin:0; font-size:15px">
         Adding a room means flashing one more board with a new
-        <span class="chip">NODE_ID</span> &mdash; nothing on the master changes.
+        <span class="chip">NODE_ID</span> &#8211; nothing on the master changes.
       </p>
     </div>
   </div>
@@ -177,7 +180,7 @@
         <li data-anim="left" style="transition-delay:.32s"><b>Minimise power</b> using MCU deep sleep between readings</li>
         <li data-anim="left" style="transition-delay:.38s"><b>Alert</b> both locally at the node and centrally at the master</li>
         <li data-anim="left" style="transition-delay:.44s"><b>Expose an API</b> so external systems can consume the data</li>
-        <li data-anim="left" style="transition-delay:.50s"><b>Stay modular</b> &mdash; new sensor types without redesign</li>
+        <li data-anim="left" style="transition-delay:.50s"><b>Stay modular</b> &#8211; new sensor types without redesign</li>
       </ul>
     </div>
   </div>
@@ -199,7 +202,7 @@
 
 <!-- ================================================== 08 TOPOLOGY DIAGRAM -->
 <section class="slide" data-title="Topology">
-  <div class="kicker" data-anim="down">Architecture &mdash; implemented build</div>
+  <div class="kicker" data-anim="down">Architecture &#8211; implemented build</div>
   <h2 class="head" data-anim="up" style="transition-delay:.05s; font-size:42px; margin-bottom:6px">
     The master is the access point <span class="hot">and</span> the server.
   </h2>
@@ -278,7 +281,7 @@
         <circle class="pulse" cx="540" cy="205" r="26" fill="none" stroke="#ff6a1a" stroke-width="1.5"/>
         <rect class="box-a" x="420" y="120" width="240" height="170" rx="4"/>
         <text class="lbl-b" x="444" y="158" style="font-size:17px">ESP8266 MASTER</text>
-        <text class="lbl-s" x="444" y="182">NodeMCU / Wemos D1 mini</text>
+        <text class="lbl-s" x="444" y="182">NodeMCU / ESP32 </text>
         <line x1="444" y1="198" x2="636" y2="198" stroke="rgba(255,255,255,.1)"/>
         <text class="lbl-s" x="444" y="222" fill="#ffd58a">SSID · FireDetector</text>
         <text class="lbl-s" x="444" y="242" fill="#ffd58a">IP · 192.168.4.1</text>
@@ -319,7 +322,7 @@
     The life of a single reading.
   </h2>
   <p class="body" data-anim="up" style="transition-delay:.1s; margin-bottom:8px">
-    One wake cycle, start to finish &mdash; roughly four seconds of activity in every twenty.
+    One wake cycle, start to finish &#8211; roughly four seconds of activity in every twenty.
   </p>
 
   <div style="height:560px" data-anim="scale" data-anim-delay=".18s">
@@ -382,7 +385,7 @@
       <!-- 5: master -> node reply -->
       <g>
         <path class="wire draw" style="--len:320; animation-delay:1.35s" stroke="#7aa0c4" marker-end="url(#ahd)" d="M445,348 H137"/>
-        <text class="lbl-s" x="160" y="340" fill="#8fb4d6">5 · { "status" : "WARNING" }  → node knows the verdict</text>
+        <text class="lbl-s" x="160" y="340" fill="#8fb4d6">5 · { "status" : "WARNING" } &#8211; → node knows the verdict</text>
       </g>
 
       <!-- 6: master -> peripherals -->
@@ -415,7 +418,7 @@
     <h2 class="head" data-anim="up" style="transition-delay:.06s">The Master.<br>Mains powered,<br>never sleeps.</h2>
     <p class="lede" data-anim="up" style="transition-delay:.14s; max-width:46ch">
       An ESP8266 NodeMCU running an access point, an HTTP server, an I²C display
-      driver and the alarm logic &mdash; concurrently, on a single core at 80&nbsp;MHz.
+      driver and the alarm logic &#8211; concurrently, on a single core at 80&nbsp;MHz.
     </p>
 
     <table class="data" data-anim="up" style="transition-delay:.24s; margin-top:12px">
@@ -431,8 +434,9 @@
     </table>
 
     <p class="body" data-anim="up" style="transition-delay:.34s; font-size:14px; margin-top:14px; color:var(--faint)">
-      Each RGB leg runs through its own 220&nbsp;Ω resistor. Common cathode to GND.
-      D8/GPIO15 was tried for the buzzer first and would not drive it reliably &mdash; hence D5.
+      The RGB LED is common cathode &#8211; the common pin goes straight to GND and each colour
+      leg is driven directly from its GPIO. D8/GPIO15 was tried for the buzzer first and would
+      not drive it reliably &#8211; hence D5.
     </p>
   </div>
 </section>
@@ -445,7 +449,7 @@
     <div class="kicker" data-anim="down">Hardware · 2 of 2</div>
     <h2 class="head" data-anim="up" style="transition-delay:.06s">The Sensor Node.<br>Battery powered,<br>mostly asleep.</h2>
     <p class="lede" data-anim="up" style="transition-delay:.14s; max-width:48ch">
-      An ESP32-C3 Super Mini &mdash; a RISC-V core the size of a postage stamp.
+      An ESP32-C3 Super Mini &#8211; a RISC-V core the size of a postage stamp.
       The same firmware also compiles for an ESP8266 node; the pin map switches
       on a compile-time <span class="chip">#if defined(ESP32)</span>.
     </p>
@@ -456,54 +460,316 @@
         <tr><td class="k">MQ-2 smoke sensor</td><td><span class="mono">1</span> (ADC1)</td><td><span class="mono">5 V</span></td><td>heater needs 5 V, not 3V3</td></tr>
         <tr><td class="k">DHT11 temp / RH</td><td><span class="mono">4</span></td><td><span class="mono">3V3</span></td><td>single-wire, 10 kΩ pull-up</td></tr>
         <tr><td class="k">Active buzzer</td><td><span class="mono">3</span></td><td><span class="mono">3V3</span></td><td>local alarm, network-independent</td></tr>
-        <tr><td class="k">Status LED</td><td><span class="mono">10</span></td><td>—</td><td>via 220 Ω to GND</td></tr>
-        <tr><td class="k">18650 + TP4056</td><td>—</td><td><span class="mono">3.7 V</span></td><td>rechargeable over USB</td></tr>
+        <tr><td class="k">18650 in a holder</td><td>—</td><td><span class="mono">3.7 V</span></td><td>replaceable cell, no charger on board</td></tr>
       </tbody>
     </table>
+
+    <p class="body" data-anim="up" style="transition-delay:.3s; font-size:14px; margin-top:12px; color:var(--faint)">
+      Three parts and a battery. No status LED, no charger, no display &#8211; nobody is standing
+      next to a node that sleeps 80&nbsp;% of the time, so anything that only existed to be
+      looked at came off.
+    </p>
 
     <div class="panel accent" data-anim="up" style="transition-delay:.34s; margin-top:20px">
       <p class="body" style="margin:0; font-size:15px">
         <span class="em">Why ESP32-C3 for the node?</span> Deep sleep works without external wiring.
         An ESP8266 node needs a physical <span class="chip">D0 → RST</span> jumper to ever wake up again
-        &mdash; and that jumper has to be pulled before every firmware upload.
+         and that jumper has to be pulled before every firmware upload.
       </p>
     </div>
   </div>
 </section>
 
-<!-- ======================================================== 12 BOM GALLERY -->
+<!-- ============================================= 12 INSIDE THE MQ-2 SENSOR -->
+<section class="slide" data-title="Inside the MQ-2">
+  <div class="kicker" data-anim="down">Sensor mechanism &#8211; 1 of 2</div>
+  <h2 class="head" data-anim="up" style="transition-delay:.05s; font-size:38px; margin-bottom:0">
+    The MQ-2 does not see smoke &#8211; it <span class="hot">burns</span> it, and measures what changes.
+  </h2>
+
+  <div class="split s6040" style="height:auto; margin-top:8px; gap:44px; align-items:start">
+    <div>
+      <div data-anim="scale" data-anim-delay=".16s">
+        <svg class="diagram" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid meet" style="width:100%; height:auto; display:block">
+          <defs>
+            <linearGradient id="sno2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#6b7488"/><stop offset="100%" stop-color="#414958"/>
+            </linearGradient>
+            <linearGradient id="cerm" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#d8dbe2"/><stop offset="100%" stop-color="#9ba2b0"/>
+            </linearGradient>
+          </defs>
+
+          <!-- steel can + double mesh -->
+          <path d="M120,300 V150 A130,120 0 0 1 380,150 V300 Z" fill="none" stroke="#8a8f9c" stroke-width="1.4"/>
+          <g stroke="rgba(255,255,255,.18)" stroke-width=".8">
+            <path d="M140,110 A120,120 0 0 1 360,110"/>
+            <path d="M132,130 A128,128 0 0 1 368,130"/>
+            <path d="M126,152 A134,134 0 0 1 374,152"/>
+            <line x1="170" y1="70" x2="170" y2="300"/><line x1="210" y1="58" x2="210" y2="300"/>
+            <line x1="250" y1="54" x2="250" y2="300"/><line x1="290" y1="58" x2="290" y2="300"/>
+            <line x1="330" y1="70" x2="330" y2="300"/>
+          </g>
+          <text class="lbl-s" x="404" y="86" style="font-size:10.5px">double stainless mesh</text>
+          <text class="lbl-s" x="404" y="102" style="font-size:9.5px" fill="#656c7b">flame arrestor &#8211; gas in, fire stays out</text>
+          <path class="wire" d="M400,82 H352" marker-end="url(#mqA)"/>
+          <defs><marker id="mqA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="rgba(255,255,255,.35)"/></marker></defs>
+
+          <!-- steel collar -->
+          <rect x="112" y="298" width="276" height="34" rx="4" fill="#2b3140" stroke="#8a8f9c"/>
+          <text class="lbl-s" x="250" y="320" text-anchor="middle" style="font-size:11px" fill="#c9cfdb">MQ-2</text>
+
+          <!-- ceramic tube with SnO2 coating -->
+          <rect x="196" y="150" width="108" height="120" rx="10" fill="url(#sno2)" stroke="#3a4152"/>
+          <rect x="216" y="150" width="68" height="120" rx="7" fill="url(#cerm)" stroke="#7a8090"/>
+          <ellipse cx="250" cy="150" rx="34" ry="9" fill="#eceff4" stroke="#7a8090"/>
+
+          <!-- heater coil inside the tube -->
+          <path class="draw" style="--len:260; animation-delay:.5s" d="M232,166 h36 M232,182 h36 M232,198 h36 M232,214 h36 M232,230 h36 M232,246 h36"
+                stroke="#ff6a1a" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <text class="lbl-s" x="112" y="192" text-anchor="end" fill="#ffb872" style="font-size:10px">NiCr heater</text>
+          <text class="lbl-s" x="112" y="208" text-anchor="end" fill="#656c7b" style="font-size:9.5px">300&#8211;350 &#176;C</text>
+          <path class="wire" d="M118,188 H228" stroke="#ff6a1a" marker-end="url(#mqA)"/>
+
+          <text class="lbl-s" x="112" y="264" text-anchor="end" style="font-size:10px">Al&#8322;O&#8323; tube</text>
+          <path class="wire" d="M118,260 H244"/>
+
+          <text class="lbl-s" x="404" y="176" style="font-size:10.5px" fill="#c9cfdb">SnO&#8322; tin-dioxide film</text>
+          <text class="lbl-s" x="404" y="192" style="font-size:9.5px" fill="#656c7b">the part whose resistance moves</text>
+          <path class="wire" d="M400,172 H310" marker-end="url(#mqA)"/>
+
+          <!-- gold electrodes -->
+          <circle cx="200" cy="200" r="6" fill="#c9a227"/><circle cx="300" cy="200" r="6" fill="#c9a227"/>
+          <text class="lbl-s" x="404" y="228" style="font-size:10.5px" fill="#e6c07a">gold electrodes A &#183; B</text>
+          <path class="wire" d="M400,224 H308" stroke="#c9a227" marker-end="url(#mqA)"/>
+
+          <!-- pins -->
+          <g fill="#c9a227">
+            <rect x="160" y="332" width="8" height="40" rx="2"/><rect x="204" y="332" width="8" height="40" rx="2"/>
+            <rect x="248" y="332" width="8" height="40" rx="2"/><rect x="292" y="332" width="8" height="40" rx="2"/>
+            <rect x="336" y="332" width="8" height="40" rx="2"/>
+          </g>
+          <text class="lbl-s" x="250" y="392" text-anchor="middle" style="font-size:9.5px">2 heater pins &#183; 2 electrode pins</text>
+
+          <!-- surface chemistry callout -->
+          <g transform="translate(430,258)">
+            <rect class="box" x="0" y="0" width="266" height="122" rx="4"/>
+            <text class="lbl-b" x="16" y="26" style="font-size:12px">At the grain surface</text>
+            <text class="lbl-s" x="16" y="50" fill="#8fd4ff" style="font-size:10px">clean air &#8594; O&#8322; grabs free electrons</text>
+            <text class="lbl-s" x="16" y="66" fill="#8fd4ff" style="font-size:10px">depletion layer forms &#8594; Rs HIGH</text>
+            <line x1="16" y1="80" x2="250" y2="80" stroke="rgba(255,255,255,.1)"/>
+            <text class="lbl-s" x="16" y="98" fill="#ffb872" style="font-size:10px">smoke / CO / LPG burns that O&#8322; off</text>
+            <text class="lbl-s" x="16" y="114" fill="#ffb872" style="font-size:10px">electrons return &#8594; Rs FALLS</text>
+          </g>
+        </svg>
+      </div>
+
+      <div data-anim="up" style="transition-delay:.34s; margin-top:4px">
+        <div class="kicker plain" style="color:var(--faint); margin-bottom:4px">What the ADC actually reads</div>
+        <svg class="diagram" viewBox="0 0 560 160" style="width:100%; height:auto; display:block">
+          <text class="lbl-s" x="20" y="34" fill="#ff8b8b" style="font-size:11px">5 V</text>
+          <path d="M46,30 H150" stroke="#ff5c5c" stroke-width="2" fill="none"/>
+          <rect x="150" y="18" width="86" height="24" rx="3" fill="#2a2f3d" stroke="#c9cfdb"/>
+          <text class="lbl-s" x="193" y="34" text-anchor="middle" style="font-size:10.5px" fill="#c9cfdb">Rs</text>
+          <text class="lbl-s" x="193" y="12" text-anchor="middle" style="font-size:9px">sensor</text>
+          <path d="M236,30 H320 V70" stroke="#ffa02e" stroke-width="2" fill="none"/>
+          <rect x="278" y="70" width="84" height="24" rx="3" fill="#2a2f3d" stroke="#e6c07a"/>
+          <text class="lbl-s" x="320" y="86" text-anchor="middle" style="font-size:10.5px" fill="#e6c07a">R&#8343;</text>
+          <path d="M320,94 V126 H150" stroke="#8a8f9c" stroke-width="2" fill="none"/>
+          <text class="lbl-s" x="128" y="130" text-anchor="end" style="font-size:10.5px">GND</text>
+          <path d="M320,70 H452" stroke="#ffa02e" stroke-width="2" fill="none"/>
+          <circle cx="320" cy="70" r="3.5" fill="#ffa02e"/>
+          <text class="lbl-s" x="458" y="66" fill="#ffc27a" style="font-size:10.5px">AO &#8594; GPIO1</text>
+          <text class="lbl-s" x="458" y="82" style="font-size:9.5px" fill="#656c7b">12-bit ADC</text>
+          <text class="lbl-s" x="150" y="152" style="font-size:10px" fill="#8fb4d6">more gas &#8594; Rs down &#8594; AO up. That is the whole signal.</text>
+        </svg>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel accent" data-anim="left" style="transition-delay:.24s">
+        <h3 class="sub" style="font-size:19px; margin-bottom:8px">Resistance, not light</h3>
+        <p class="body" style="margin:0; font-size:14.5px">
+          The sensing element is a bead of <span class="em">tin dioxide</span> (SnO&#8322;) held at a
+          few hundred degrees by a coil inside a ceramic tube. In clean air, oxygen sticks to the
+          SnO&#8322; grains and traps their free electrons, so the film barely conducts. A reducing
+          gas &#8211; CO, hydrogen, LPG, the volatiles in smoke &#8211; reacts with that trapped
+          oxygen, hands the electrons back, and the resistance drops.
+        </p>
+      </div>
+
+      <div class="panel" data-anim="left" style="transition-delay:.42s; margin-top:10px">
+        <h3 class="sub" style="font-size:19px; margin-bottom:6px">Three consequences we designed around</h3>
+        <ul class="crosslist" style="margin:0; font-size:14px">
+          <li><b>Not smoke-specific.</b> Any reducing gas moves it, so we report a relative
+              <span class="chip">0&#8211;1000 index</span>, never ppm.</li>
+          <li><b>It must be hot to work.</b> Cold, the film reads sky-high &#8211; hence
+              <span class="chip">MQ2_WARMUP_MS = 60 s</span>.</li>
+          <li><b>Every pellet rests differently.</b> We measured this one
+              (<span class="mono">BASELINE 294</span>, <span class="mono">SPAN 409</span>).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================= 13 INSIDE THE DHT11 SENSOR -->
+<section class="slide" data-title="Inside the DHT11">
+  <div class="kicker" data-anim="down">Sensor mechanism &#8211; 2 of 2</div>
+  <h2 class="head" data-anim="up" style="transition-delay:.05s; font-size:40px; margin-bottom:2px">
+    The DHT11 is two analogue parts and a <span class="hot">tiny computer</span> that hides them.
+  </h2>
+
+  <div class="split half" style="height:auto; margin-top:14px; gap:48px; align-items:start">
+    <div>
+      <div data-anim="scale" data-anim-delay=".16s">
+        <svg class="diagram" viewBox="0 0 660 330" preserveAspectRatio="xMidYMid meet" style="width:100%; height:auto; display:block">
+          <!-- blue housing -->
+          <rect x="24" y="20" width="200" height="250" rx="8" fill="#2c6e9c" stroke="#4d95c6"/>
+          <g fill="#0e2233">
+            <circle cx="60"  cy="60"  r="5"/><circle cx="90" cy="60" r="5"/><circle cx="120" cy="60" r="5"/><circle cx="150" cy="60" r="5"/><circle cx="180" cy="60" r="5"/>
+            <circle cx="60"  cy="90"  r="5"/><circle cx="90" cy="90" r="5"/><circle cx="120" cy="90" r="5"/><circle cx="150" cy="90" r="5"/><circle cx="180" cy="90" r="5"/>
+            <circle cx="60"  cy="120" r="5"/><circle cx="90" cy="120" r="5"/><circle cx="120" cy="120" r="5"/><circle cx="150" cy="120" r="5"/><circle cx="180" cy="120" r="5"/>
+          </g>
+          <text class="lbl-s" x="124" y="152" text-anchor="middle" fill="#cfe6f7" style="font-size:9.5px">vented face</text>
+
+          <!-- RH element -->
+          <rect x="52" y="172" width="72" height="46" rx="3" fill="#e8ecf3" stroke="#9ba2b0"/>
+          <g stroke="#7a8090" stroke-width="1.4">
+            <line x1="62" y1="180" x2="62" y2="210"/><line x1="74" y1="180" x2="74" y2="210"/>
+            <line x1="86" y1="180" x2="86" y2="210"/><line x1="98" y1="180" x2="98" y2="210"/>
+            <line x1="110" y1="180" x2="110" y2="210"/>
+          </g>
+          <!-- NTC -->
+          <rect x="140" y="180" width="46" height="30" rx="14" fill="#1c2130" stroke="#ff8b8b"/>
+          <text class="lbl-s" x="163" y="200" text-anchor="middle" fill="#ff8b8b" style="font-size:9px">NTC</text>
+          <text class="lbl-s" x="124" y="240" text-anchor="middle" fill="#cfe6f7" style="font-size:9.5px">both sit behind the vents</text>
+
+          <!-- pins -->
+          <g fill="#c9a227">
+            <rect x="70" y="270" width="7" height="42" rx="2"/><rect x="120" y="270" width="7" height="42" rx="2"/><rect x="170" y="270" width="7" height="42" rx="2"/>
+          </g>
+          <text class="lbl-s" x="124" y="326" text-anchor="middle" style="font-size:9.5px">VCC &#183; DATA &#183; GND</text>
+
+          <!-- callouts -->
+          <path class="wire" d="M300,192 H132" marker-end="url(#dhtA)"/>
+          <defs><marker id="dhtA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="rgba(255,255,255,.35)"/></marker></defs>
+          <text class="lbl-b" x="308" y="182" style="font-size:13px">Resistive RH element</text>
+          <text class="lbl-s" x="308" y="202" style="font-size:10px">a moisture-holding substrate between</text>
+          <text class="lbl-s" x="308" y="217" style="font-size:10px">two electrodes. It soaks up water vapour</text>
+          <text class="lbl-s" x="308" y="232" style="font-size:10px">and its resistance falls as humidity rises.</text>
+
+          <path class="wire" d="M300,268 H190 V214" stroke="#ff5c5c" marker-end="url(#dhtA)"/>
+          <text class="lbl-b" x="308" y="262" style="font-size:13px">NTC thermistor</text>
+          <text class="lbl-s" x="308" y="282" style="font-size:10px">resistance drops as it gets hotter &#8211; this is</text>
+          <text class="lbl-s" x="308" y="297" style="font-size:10px">the part a fire actually moves.</text>
+
+          <!-- onboard MCU -->
+          <rect class="box-a" x="300" y="30" width="336" height="112" rx="4"/>
+          <text class="lbl-b" x="320" y="58" style="font-size:13px">8-bit MCU on the die</text>
+          <text class="lbl-s" x="320" y="80" fill="#ffd58a" style="font-size:10px">1 &#183; digitises both analogue parts</text>
+          <text class="lbl-s" x="320" y="98" fill="#ffd58a" style="font-size:10px">2 &#183; applies factory coefficients from OTP</text>
+          <text class="lbl-s" x="320" y="116" fill="#ffd58a" style="font-size:10px">3 &#183; clocks 40 bits out on one wire</text>
+          <text class="lbl-s" x="320" y="134" style="font-size:9.5px" fill="#656c7b">this is why there is no ADC pin and no I&#178;C address</text>
+          <path class="wire" d="M296,86 H240 V176" stroke="#ffd58a"/>
+        </svg>
+      </div>
+    </div>
+
+    <div>
+      <div data-anim="left" style="transition-delay:.26s">
+        <div class="kicker plain" style="color:var(--faint); margin-bottom:10px">One wire, 40 bits, about 4 ms</div>
+        <svg class="diagram" viewBox="0 0 620 210" style="width:100%; height:auto; display:block">
+          <!-- baseline -->
+          <text class="lbl-s" x="0" y="34" style="font-size:9.5px" fill="#8fd4ff">HOST</text>
+          <path class="draw" style="--len:640; animation-delay:.3s" fill="none" stroke="#4db8ff" stroke-width="2"
+                d="M46,24 H70 V56 H170 V24 H210"/>
+          <text class="lbl-s" x="80" y="74" style="font-size:9px" fill="#8fd4ff">pull low &#8805; 18 ms</text>
+          <text class="lbl-s" x="176" y="16" style="font-size:9px" fill="#8fd4ff">release</text>
+
+          <text class="lbl-s" x="0" y="122" style="font-size:9.5px" fill="#ffb872">DHT11</text>
+          <path class="draw" style="--len:900; animation-delay:.7s" fill="none" stroke="#ff9a2e" stroke-width="2"
+                d="M210,112 V144 H262 V112 H314 V144 H340 V126 H366 V144 H392 V112 H452 V144 H478 V126 H504 V144 H530 V112 H590"/>
+          <text class="lbl-s" x="216" y="164" style="font-size:9px" fill="#ffb872">80 &#181;s low</text>
+          <text class="lbl-s" x="270" y="104" style="font-size:9px" fill="#ffb872">80 &#181;s high &#8211; "ready"</text>
+          <text class="lbl-s" x="336" y="164" style="font-size:9px" fill="#ffb872">50 &#181;s low</text>
+          <text class="lbl-s" x="352" y="118" style="font-size:9px" fill="#5ee39a">26 &#181;s</text>
+          <text class="lbl-s" x="396" y="104" style="font-size:9px" fill="#5ee39a">70 &#181;s</text>
+          <text class="lbl-s" x="352" y="192" style="font-size:10px" fill="#5ee39a">short high = 0</text>
+          <text class="lbl-s" x="444" y="192" style="font-size:10px" fill="#5ee39a">long high = 1</text>
+          <text class="lbl-s" x="540" y="104" style="font-size:9px" fill="#ffb872">&#215; 40</text>
+          <text class="lbl-s" x="0" y="206" style="font-size:9.5px">the bit value is carried by the WIDTH of the pulse, not its level</text>
+        </svg>
+      </div>
+
+      <div class="panel accent" data-anim="left" style="transition-delay:.36s; margin-top:14px">
+        <h3 class="sub" style="font-size:20px">Five bytes, and the last one is the audit</h3>
+        <pre class="code" style="border-left:0; padding:10px 0; background:transparent; margin:0"><span class="c">// what arrives on GPIO4, MSB first</span>
+[ RH int ][ RH dec ][ T int ][ T dec ][ checksum ]
+     55        0        42       0        97
+
+<span class="c">// the sensor's own integrity check</span>
+checksum == (b0 + b1 + b2 + b3) &amp; <span class="n">0xFF</span></pre>
+        <p class="body" style="margin:10px 0 0; font-size:14px; color:var(--faint)">
+          The DHT11 always sends <span class="mono">0</span> in both decimal bytes &#8211; that is
+          where its 1&nbsp;&#176;C / 1&nbsp;%RH resolution comes from. The library rejects a bad
+          checksum and returns <span class="mono">NaN</span>, which our node treats as a failed
+          read rather than a temperature of zero.
+        </p>
+      </div>
+
+      <div class="panel" data-anim="left" style="transition-delay:.46s; margin-top:14px">
+        <p class="body" style="margin:0; font-size:14.5px">
+          <span class="em">Good enough, and we can prove it.</span> &#177;2&nbsp;&#176;C would be useless for
+          gradient work &#8211; but our thresholds are 45&nbsp;&#176;C and 60&nbsp;&#176;C. The error
+          budget never touches the decision.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== 14 BOM GALLERY -->
 <section class="slide" data-title="Bill of materials">
   <div class="kicker" data-anim="down">Bill of materials — 1 master + 1 node</div>
   <h2 class="head" data-anim="up" style="transition-delay:.05s; font-size:44px">Everything on the bench.</h2>
 
-  <div class="gallery" style="margin-top:26px; grid-template-columns:repeat(5,1fr)">
-    <div class="cell" data-anim="rise" style="transition-delay:.14s">
+  <div class="gallery" style="margin-top:26px; grid-template-columns:repeat(7,1fr); gap:12px">
+    <div class="cell" data-anim="rise" style="transition-delay:.14s; aspect-ratio:3/5">
       <img src="assets/img/comp_nodemcu.jpg" alt="ESP8266 NodeMCU">
       <div class="tag">ESP8266 NodeMCU<em>master × 1</em></div>
     </div>
-    <div class="cell" data-anim="rise" style="transition-delay:.20s">
+    <div class="cell" data-anim="rise" style="transition-delay:.19s; aspect-ratio:3/5">
       <img src="assets/img/comp_esp32c3.jpg" alt="ESP32-C3 Super Mini">
       <div class="tag">ESP32-C3 Super Mini<em>node × 1</em></div>
     </div>
-    <div class="cell" data-anim="rise" style="transition-delay:.26s">
+    <div class="cell" data-anim="rise" style="transition-delay:.24s; aspect-ratio:3/5">
+      <img src="assets/img/comp_mq2.jpg" alt="MQ-2 smoke and combustible gas sensor" style="filter:brightness(.62) contrast(1.2) saturate(.9)">
+      <div class="tag">MQ-2 gas sensor<em>smoke + LPG + CO</em></div>
+    </div>
+    <div class="cell" data-anim="rise" style="transition-delay:.29s; aspect-ratio:3/5">
       <img src="assets/img/comp_dht11.jpg" alt="DHT11 sensor">
       <div class="tag">DHT11<em>temp + humidity</em></div>
     </div>
-    <div class="cell" data-anim="rise" style="transition-delay:.32s">
-      <img src="assets/img/comp_18650.jpg" alt="18650 cell">
-      <div class="tag">18650 Li-ion<em>node supply</em></div>
+    <div class="cell" data-anim="rise" style="transition-delay:.34s; aspect-ratio:3/5">
+      <img src="assets/img/comp_oled.jpg" alt="SSD1306 0.96 inch 128x64 OLED display">
+      <div class="tag">SSD1306 OLED<em>0.96″ · I²C</em></div>
     </div>
-    <div class="cell" data-anim="rise" style="transition-delay:.38s">
-      <img src="assets/img/comp_tp4056.jpg" alt="TP4056 charger">
-      <div class="tag">TP4056<em>USB charging</em></div>
+    <div class="cell" data-anim="rise" style="transition-delay:.39s; aspect-ratio:3/5">
+      <img src="assets/img/comp_buzzer.jpg" alt="Active buzzer">
+      <div class="tag">Active buzzer<em>× 2 · master + node</em></div>
+    </div>
+    <div class="cell" data-anim="rise" style="transition-delay:.44s; aspect-ratio:3/5">
+      <img src="assets/img/comp_18650.jpg" alt="18650 cell">
+      <div class="tag">18650 Li-ion<em>node supply · swappable</em></div>
     </div>
   </div>
 
-  <div class="cards3" style="margin-top:28px; grid-template-columns:1fr 1fr 1fr">
+  <div class="cards3" style="margin-top:44px; grid-template-columns:1fr 1fr 1fr">
     <div class="panel" data-anim="up" style="transition-delay:.46s">
       <div class="kicker plain" style="margin-bottom:10px; color:var(--faint)">Sensing</div>
       <p class="body" style="margin:0; font-size:15px">
-        <span class="em">MQ-2</span> smoke / combustible gas module &mdash; analog out, 5 V heater.<br>
+        <span class="em">MQ-2</span> smoke / combustible gas module &#8211; analog out, 5 V heater.<br>
         <span class="em">DHT11</span> single-wire temperature and relative humidity.
       </p>
     </div>
@@ -511,16 +777,16 @@
       <div class="kicker plain" style="margin-bottom:10px; color:var(--faint)">Indication</div>
       <p class="body" style="margin:0; font-size:15px">
         <span class="em">SSD1306</span> 0.96″ 128×64 I²C OLED.<br>
-        <span class="em">RGB LED</span> (common cathode) + 3 × 220 Ω.<br>
-        <span class="em">Active buzzers</span> × 2 — one master, one node.
+        <span class="em">RGB LED</span> (common cathode), driven straight off the GPIOs.<br>
+        <span class="em">Active buzzers</span> × 2 &#8211; one master, one node.
       </p>
     </div>
     <div class="panel" data-anim="up" style="transition-delay:.60s">
-      <div class="kicker plain" style="margin-bottom:10px; color:var(--faint)">Support</div>
+      <div class="kicker plain" style="margin-bottom:10px; color:var(--faint)">Power &amp; support</div>
       <p class="body" style="margin:0; font-size:15px">
-        2 × breadboard &middot; ~30 jumper wires &middot; 4 × 220 Ω &middot;
-        battery holder &middot; power switch &middot; 5 V USB supply.<br>
-        <span style="color:var(--faint)">Optional: MT3608 boost for a reliable 5 V MQ-2 heater on battery.</span>
+        2 × breadboard &middot; ~30 jumper wires &middot;
+        18650 holder &middot; 5 V USB supply.<br>
+        <span style="color:var(--faint)">No charging module: the cell is swapped, not recharged in place.</span>
       </p>
     </div>
   </div>
@@ -564,13 +830,6 @@
       <path class="draw" style="--len:420; animation-delay:.98s" d="M470,420 H564 V460 H720" fill="none" stroke="#8a8f9c" stroke-width="2"/>
 
       <!-- resistors on the three RGB legs -->
-      <g class="packet">
-        <rect x="686" y="284" width="22" height="12" rx="2" fill="#2a2f3d" stroke="#e6c07a" stroke-width="1"/>
-        <rect x="686" y="310" width="22" height="12" rx="2" fill="#2a2f3d" stroke="#e6c07a" stroke-width="1"/>
-        <rect x="686" y="336" width="22" height="12" rx="2" fill="#2a2f3d" stroke="#e6c07a" stroke-width="1"/>
-        <text class="lbl-s" x="642" y="268" fill="#e6c07a">220 Ω × 3</text>
-      </g>
-
       <!-- ================= BOARD ================= -->
       <g>
         <rect x="300" y="100" width="170" height="370" rx="8" fill="url(#board)" stroke="rgba(255,255,255,.16)"/>
@@ -668,8 +927,8 @@
     <svg class="diagram" viewBox="0 0 1160 580" preserveAspectRatio="xMidYMid meet">
 
       <!-- ============ POWER CHAIN (left) ============ -->
-      <path class="draw" style="--len:80" d="M130,238 V300" fill="none" stroke="#ff5c5c" stroke-width="2.4"/>
-      <path class="draw" style="--len:340; animation-delay:.15s" d="M215,344 H234 V150 H330" fill="none" stroke="#ff5c5c" stroke-width="2.4"/>
+      <path class="draw" style="--len:220; animation-delay:.15s" d="M220,194 H272 V150 H330" fill="none" stroke="#ff5c5c" stroke-width="2.4"/>
+      <path class="draw" style="--len:340; animation-delay:.25s" d="M220,214 H252 V450 H330" fill="none" stroke="#8a8f9c" stroke-width="2.4"/>
 
       <!-- ============ SIGNAL WIRES (board -> peripherals) ============ -->
       <!-- 5V -> MQ-2 VCC -->
@@ -688,32 +947,17 @@
       <path class="draw" style="--len:440; animation-delay:.95s" d="M500,340 H668 V418 H790" fill="none" stroke="#ffa02e" stroke-width="2"/>
       <!-- GND -> buzzer -->
       <path class="draw" style="--len:440; animation-delay:1.05s" d="M500,450 H654 V444 H790" fill="none" stroke="#8a8f9c" stroke-width="2"/>
-      <!-- GPIO10 -> LED -->
-      <path class="draw" style="--len:480; animation-delay:1.15s" d="M500,390 H640 V520 H790" fill="none" stroke="#35d17f" stroke-width="2"/>
-      <!-- GND -> LED -->
-      <path class="draw" style="--len:440; animation-delay:1.25s" d="M500,450 H626 V546 H790" fill="none" stroke="#8a8f9c" stroke-width="2"/>
 
-      <!-- LED resistor -->
-      <g class="packet">
-        <rect x="752" y="514" width="22" height="12" rx="2" fill="#2a2f3d" stroke="#e6c07a" stroke-width="1"/>
-        <text class="lbl-s" x="700" y="508" fill="#e6c07a">220 Ω</text>
-      </g>
-
-      <!-- ============ BATTERY + CHARGER ============ -->
+      <!-- ============ BATTERY ============ -->
       <g>
         <rect class="box" x="40" y="150" width="180" height="88" rx="4"/>
         <rect x="60" y="176" width="120" height="34" rx="4" fill="#2b3140" stroke="rgba(255,255,255,.16)"/>
         <rect x="180" y="186" width="8" height="14" rx="2" fill="#c9a227"/>
-        <text class="lbl-b" x="60" y="168" style="font-size:12px">18650 Li-ion</text>
-        <text class="lbl-s" x="60" y="230">3.7 V · rechargeable</text>
+        <text class="lbl-b" x="60" y="168" style="font-size:12px">18650 in a holder</text>
+        <text class="lbl-s" x="60" y="230">3.7 V · replaceable</text>
       </g>
-      <g>
-        <rect class="box" x="40" y="300" width="180" height="88" rx="4"/>
-        <text class="lbl-b" x="60" y="330" style="font-size:12px">TP4056</text>
-        <text class="lbl-s" x="60" y="350">USB charge + protection</text>
-        <text class="lbl-s" x="60" y="370">OUT+ / OUT− → board</text>
-      </g>
-      <text class="lbl-s" x="40" y="412" fill="#e6c07a">Power switch in series with B+</text>
+      <text class="lbl-s" x="40" y="272" fill="#e6c07a">Straight to 5V / VIN and GND.</text>
+      <text class="lbl-s" x="40" y="292" fill="#e6c07a">No charger module on the node.</text>
 
       <!-- ============ BOARD ============ -->
       <g>
@@ -727,7 +971,7 @@
         <g fill="#c9a227">
           <rect x="334" y="142" width="10" height="7" rx="1"/><rect x="334" y="187" width="10" height="7" rx="1"/>
           <rect x="334" y="232" width="10" height="7" rx="1"/><rect x="334" y="282" width="10" height="7" rx="1"/>
-          <rect x="334" y="332" width="10" height="7" rx="1"/><rect x="334" y="382" width="10" height="7" rx="1"/>
+          <rect x="334" y="332" width="10" height="7" rx="1"/>
           <rect x="334" y="442" width="10" height="7" rx="1"/>
         </g>
       </g>
@@ -737,7 +981,7 @@
         <g fill="#c9a227">
           <rect x="486" y="146" width="14" height="8" rx="1"/><rect x="486" y="191" width="14" height="8" rx="1"/>
           <rect x="486" y="236" width="14" height="8" rx="1"/><rect x="486" y="286" width="14" height="8" rx="1"/>
-          <rect x="486" y="336" width="14" height="8" rx="1"/><rect x="486" y="386" width="14" height="8" rx="1"/>
+          <rect x="486" y="336" width="14" height="8" rx="1"/>
           <rect x="486" y="446" width="14" height="8" rx="1"/>
         </g>
         <text class="lbl-s" x="318" y="146" text-anchor="end" fill="#ff8b8b">5V / VIN</text>
@@ -745,7 +989,6 @@
         <text class="lbl-s" x="318" y="236" text-anchor="end" fill="#ffc27a">GPIO1 · ADC1</text>
         <text class="lbl-s" x="318" y="286" text-anchor="end" fill="#8fd4ff">GPIO4</text>
         <text class="lbl-s" x="318" y="336" text-anchor="end" fill="#ffc27a">GPIO3</text>
-        <text class="lbl-s" x="318" y="386" text-anchor="end" fill="#7ee0a4">GPIO10</text>
         <text class="lbl-s" x="318" y="446" text-anchor="end" fill="#b6bcc9">GND</text>
       </g>
 
@@ -788,18 +1031,14 @@
         <text class="lbl-s" x="876" y="448">fires even if WiFi is down</text>
       </g>
 
-      <!-- LED -->
+      <!-- maintenance note -->
       <g>
-        <rect class="box" x="790" y="496" width="300" height="66" rx="4"/>
-        <circle cx="836" cy="529" r="15" fill="#35d17f" opacity=".85"/>
-        <circle cx="836" cy="529" r="21" fill="none" stroke="#35d17f" opacity=".3"/>
-        <text class="lbl-b" x="876" y="524" style="font-size:13px">STATUS LED</text>
-        <text class="lbl-s" x="876" y="542">blinks with the local alarm</text>
+        <rect class="box" x="790" y="500" width="300" height="70" rx="4"/>
+        <text class="lbl-b" x="812" y="526" style="font-size:12px">THREE OUTPUTS. NO INDICATORS.</text>
+        <text class="lbl-s" x="812" y="546" style="font-size:9.5px">nobody stands next to a sleeping node,</text>
+        <text class="lbl-s" x="812" y="562" style="font-size:9.5px">so the status LED came off entirely.</text>
       </g>
 
-      <!-- note -->
-      <text class="lbl-s" x="40" y="500" fill="#e6c07a" style="font-size:11px">A bare 18650 (3.7–4.2 V) is marginal for the MQ-2 heater —</text>
-      <text class="lbl-s" x="40" y="518" fill="#e6c07a" style="font-size:11px">use USB 5 V on the bench, or add an MT3608 boost converter.</text>
     </svg>
   </div>
 </section>
@@ -894,7 +1133,7 @@
     Wake, read, shout, report, sleep.
   </h2>
   <p class="body" data-anim="up" style="transition-delay:.1s">
-    The complete cycle. Note step&nbsp;3 &mdash; the local alarm fires <em>before</em> the radio comes up.
+    The complete cycle. Note step&nbsp;3 &#8211; the local alarm fires <em>before</em> the radio comes up.
   </p>
 
   <div style="height:470px; margin-top:10px" data-anim="scale" data-anim-delay=".18s">
@@ -1011,7 +1250,7 @@
       <p class="body" data-anim="up" style="transition-delay:.32s; font-size:14px; color:var(--faint); margin-top:20px">
         The MQ-2's raw ADC count is mapped to a fixed 0–1000 scale <em>on the node</em>.
         A 10-bit ESP8266 and a 12-bit ESP32-C3 therefore report the same number for the
-        same air &mdash; and the master's thresholds never need to know which board sent it.
+        same air &#8211; and the master's thresholds never need to know which board sent it.
       </p>
     </div>
 
@@ -1045,7 +1284,7 @@
         <h3 class="sub" style="font-size:19px">The master reports the worst case</h3>
         <p class="body" style="margin:0; font-size:15px">
           <span class="mono">worstLevel()</span> scans every <em>online</em> node and returns the highest level found.
-          One room in trouble puts the whole building in alarm &mdash; offline nodes are
+          One room in trouble puts the whole building in alarm &#8211; offline nodes are
           skipped so a dead battery can't mask a live alert.
         </p>
       </div>
@@ -1059,7 +1298,7 @@
   <h2 class="head" data-anim="up" style="transition-delay:.05s; font-size:42px; margin-bottom:4px">Colour tells you what. Rhythm tells you how urgent.</h2>
   <p class="body" data-anim="up" style="transition-delay:.1s; margin-bottom:16px">
     The buzzer cadence is driven by <span class="mono">millis()</span> comparisons, never
-    <span class="mono">delay()</span> &mdash; the web server keeps answering while the alarm sounds.
+    <span class="mono">delay()</span> &#8211; the web server keeps answering while the alarm sounds.
   </p>
 
   <div class="split s6040" style="height:auto; gap:52px; align-items:start">
@@ -1101,7 +1340,7 @@
         </p>
         <p class="body" style="margin:0; font-size:15px">
           If the master is unplugged, out of range, or has crashed, the node in the
-          burning room still screams. Network failure degrades the system &mdash;
+          burning room still screams. Network failure degrades the system 
           it does not silence it.
         </p>
       </div>
@@ -1131,7 +1370,7 @@
   <div class="kicker" data-anim="down">Interfaces · 1 of 3</div>
   <h2 class="head" data-anim="up" style="transition-delay:.05s; font-size:42px">Five routes. No dependencies.</h2>
   <p class="body" data-anim="up" style="transition-delay:.1s; margin-bottom:22px">
-    Base URL <span class="chip">http://192.168.4.1</span> &mdash; everything is a plain
+    Base URL <span class="chip">http://192.168.4.1</span> &#8211; everything is a plain
     <span class="mono">GET</span> with query parameters, so a node needs no JSON encoder and no POST body.
   </p>
 
@@ -1206,7 +1445,7 @@
   </h2>
   <p class="body" data-anim="up" style="transition-delay:.1s; margin-bottom:18px">
     Join the <span class="chip">FireDetector</span> WiFi network, open
-    <span class="chip">192.168.4.1</span> &mdash; that's the whole setup procedure.
+    <span class="chip">192.168.4.1</span> &#8211; that's the whole setup procedure.
   </p>
 
   <div class="split s6040" style="height:auto; gap:48px; align-items:start">
@@ -1240,7 +1479,7 @@
           The ESP8266 has roughly 40&nbsp;KB of usable heap. Holding the dashboard HTML
           as a normal string would eat a large slice of it, so it lives in flash as a
           <span class="mono">PROGMEM</span> literal and is streamed out with
-          <span class="mono">send_P()</span> &mdash; the page never occupies RAM at all.
+          <span class="mono">send_P()</span> &#8211; the page never occupies RAM at all.
         </p>
       </div>
     </div>
@@ -1372,11 +1611,12 @@
       REPORT_INTERVAL_S * <span class="n">1000000ULL</span>);
 <span class="k">#endif</span></pre>
 
-      <div class="panel" data-anim="left" style="transition-delay:.54s; margin-top:20px">
-        <p class="body" style="margin:0; font-size:15px">
-          <span class="em">The master never sleeps.</span> It has to stay awake to hold the access
-          point up and answer nodes, so it runs from USB. Only the nodes are battery powered —
-          and only the nodes need to be.
+      <div class="panel accent" data-anim="left" style="transition-delay:.54s; margin-top:18px">
+        <h3 class="sub" style="font-size:18px; margin-bottom:6px">Maintenance is one action</h3>
+        <p class="body" style="margin:0; font-size:14px">
+          No charger on the node. The 18650 is a consumable: flat, it shows
+          <span class="chip">OFFLINE</span> after 30&nbsp;s; swapped, the node cold-boots, warms the
+          MQ-2 and rejoins on its own. The master never sleeps, so it stays on USB.
         </p>
       </div>
     </div>
@@ -1404,10 +1644,12 @@
     <div>
       <div class="kicker plain" data-anim="up" style="transition-delay:.26s; color:var(--crit); margin-bottom:8px">Known limitations</div>
       <ul class="crosslist" data-anim="up" style="transition-delay:.3s">
-        <li><b>MQ-2 is uncalibrated.</b> It reports a relative gas concentration, not a
-            certified ppm figure, and it needs a burn-in period before readings settle.</li>
-        <li><b>Battery percentage is not measured.</b> No ADC divider is fitted, so a node
-            can go flat without warning.</li>
+        <li><b>MQ-2 reports an index, not ppm.</b> It is calibrated against
+            <em>this</em> sensor's own clean-air baseline, so the numbers are repeatable
+            for us &#8211; but they are not a certified gas concentration.</li>
+        <li><b>Battery percentage is not measured.</b> No ADC divider is fitted, so the only
+            warning of a flat cell is the node going <span class="mono">OFFLINE</span>. Cells
+            get swapped on a schedule, not on evidence.</li>
         <li><b>Range is one access point.</b> Coverage is a single WiFi cell — fine for a
             floor, not for a campus.</li>
         <li><b>DHT11 is coarse.</b> ±2 °C and a 1 s sampling floor; adequate for a 45/60 °C
@@ -1486,7 +1728,7 @@
     <span>Fire &amp; Smoke Detection Network</span>
     <span class="bar"></span>
     <span id="slideTitle"></span>
-    <span class="num"><b id="curNum">01</b> / <span id="totNum">26</span></span>
+    <span class="num"><b id="curNum">01</b> / <span id="totNum">28</span></span>
   </div>
 </div>
 </div><!-- /#stage -->

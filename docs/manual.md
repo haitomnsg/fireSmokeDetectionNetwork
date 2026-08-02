@@ -213,7 +213,6 @@ E --> F[Display Warning]
 | OLED Display SSD1306 (I²C, 0x3C) | 1 | SDA D2/GPIO4, SCL D1/GPIO5 |
 | Active Buzzer (2-pin, + / –) | 1 | + → D5/GPIO14, – → GND (on/off) |
 | RGB LED (4-pin, common cathode) | 1 | R D7/GPIO13, G D0/GPIO16, B D6/GPIO12, common → GND |
-| Resistors (220 Ω) | 3 | one per RGB colour leg (R, G, B) |
 | Breadboard | 1 | — |
 | Jumper Wires | Several | — |
 
@@ -227,11 +226,8 @@ See [`docs/wiring.md`](wiring.md) for the full wiring diagram.
 | MQ-2 Smoke Sensor | 1 |
 | DHT11 Temp/Humidity Sensor | 1 |
 | Active Buzzer | 1 |
-| LED | 1 |
 | 18650 Battery | 1 |
 | Battery Holder | 1 |
-| TP4056 Charging Module | 1 |
-| Power Switch | 1 |
 
 ## Total Project Hardware
 
@@ -245,7 +241,6 @@ See [`docs/wiring.md`](wiring.md) for the full wiring diagram.
 
 ### Power
 - 2 × 18650 Batteries
-- 2 × TP4056 Modules
 
 ---
 
@@ -367,8 +362,10 @@ Dashboard / OLED display:
 
 - Humidity percentage (%RH)
 
-> **Note:** the node is battery powered and rechargeable (18650 + TP4056) but the
-> battery **percentage is not measured** — no ADC voltage divider is fitted.
+> **Note:** the node runs from a **replaceable 18650 cell**. There is no charger
+> on board and the battery **percentage is not measured** — no ADC voltage
+> divider is fitted. A flat cell shows up as an `OFFLINE` node on the master
+> after 30 s; fit a fresh cell and the node warms up and rejoins on its own.
 
 ---
 
@@ -481,7 +478,7 @@ The software architecture allows new modules to be added with minimal modificati
 | DHT11 Sensors | 2 |
 | OLED Display | 1 |
 | Batteries | 2 |
-| Charging Modules | 2 |
+| Battery Holders | 2 |
 | Miscellaneous Components | Various |
 
 Expected cost depends on supplier and region.

@@ -7,6 +7,9 @@ A self-contained, low-power IoT fire/smoke monitoring system.
   and an RGB status LED + active buzzer.
 - **Sensor Nodes** — `ESP32-C3 Super Mini` (or ESP8266). Read MQ-2 smoke + DHT11
   temperature/humidity, push readings to the master over WiFi, then deep sleep.
+  A node carries a buzzer and nothing else to look at — no status LED, no charger.
+  Its 18650 is a **replaceable** cell: when it goes flat the master shows the node
+  `OFFLINE`, and a fresh cell brings it back on its own.
 
 No router, PC, or MQTT broker is required — the master **is** the server.
 

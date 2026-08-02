@@ -88,7 +88,6 @@
   #define MQ2_PIN          1     // ADC1 - MQ-2 analog out
   #define DHT_PIN          4     // DHT11 single-wire DATA line
   #define BUZZER_PIN       3
-  #define LED_PIN          10
   #define ADC_MAX          4095.0
 
 #elif defined(ESP8266)
@@ -97,7 +96,6 @@
   #define MQ2_PIN          A0
   #define DHT_PIN          4     // D2 - DHT11 single-wire DATA line
   #define BUZZER_PIN       14    // D5
-  #define LED_PIN          12    // D6
   #define ADC_MAX          1023.0
   // For deep sleep to work, wire D0 (GPIO16) to RST on the NodeMCU.
 #endif
