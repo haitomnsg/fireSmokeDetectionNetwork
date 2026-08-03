@@ -113,6 +113,8 @@ Openverse (Flickr). Added for this revision:
 | `comp_mq2.jpg` | MQ-2 gas sensor | SparkFun via Flickr | CC BY 2.0 |
 | `comp_oled.jpg` | 0.96" 128×64 SSD1306 OLED | Adafruit via Flickr | CC BY-NC-SA 2.0 |
 | `comp_buzzer.jpg` | 5 V active buzzer | SparkFun via Flickr | CC BY-NC-SA 2.0 |
+| `mq2_internal.jpg` | Exposed MQ-2 sensing element | [Last Minute Engineers](https://lastminuteengineers.com/mq2-gas-senser-arduino-tutorial/) | Source attribution retained |
+| `dht11_internal.jpg` | DHT11 module with cover removed | [Circuit Basics](https://www.circuitbasics.com/how-to-set-up-the-dht11-humidity-sensor-on-an-arduino/) | Source attribution retained |
 
 The sensor internals on slides 12 and 13 are hand-drawn SVG, not photographs —
 they scale cleanly on a projector and carry no licence obligation.

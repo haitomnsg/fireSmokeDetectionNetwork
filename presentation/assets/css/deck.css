@@ -183,6 +183,9 @@ code, .mono{ font-family:var(--f-mono); font-size:.92em; }
 .bleed.left::after{
   background:linear-gradient(270deg, var(--ink) 0%, rgba(7,8,12,.72) 26%, rgba(7,8,12,.12) 68%, rgba(7,8,12,.45) 100%);
 }
+.bleed.sensor-internal{ filter:none; }
+.bleed.sensor-internal::after{ display:none; }
+#stage:has(.slide.active .sensor-internal)::after{ display:none; }
 
 /* framed inline image */
 .frame{ position:relative; overflow:hidden; border:1px solid var(--line); background:var(--panel); }

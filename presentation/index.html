@@ -495,7 +495,8 @@
 </section>
 
 <!-- ============================================= 12 INSIDE THE MQ-2 SENSOR -->
-<section class="slide" data-title="Inside the MQ-2">
+<section class="slide" data-title="How the MQ-2 works">
+  <template>
   <div class="kicker" data-anim="down">Sensor mechanism &#8211; 1 of 2</div>
   <h2 class="head" data-anim="up" style="transition-delay:.05s; font-size:38px; margin-bottom:0">
     The MQ-2 does not see smoke &#8211; it <span class="hot">burns</span> it, and measures what changes.
@@ -625,10 +626,28 @@
       </div>
     </div>
   </div>
+  </template>
+
+  <div class="bleed right sensor-internal" style="background-image:url('assets/img/mq2_internal.jpg'); width:46%; background-position:center; background-size:contain; background-repeat:no-repeat; background-color:#f6f4ef"></div>
+  <div style="width:50%; height:100%; display:flex; flex-direction:column; justify-content:center">
+    <div class="kicker" data-anim="down">Sensor working · MQ-2</div>
+    <h2 class="head" data-anim="up" style="transition-delay:.05s; font-size:45px">MQ-2: smoke changes<br>electrical resistance.</h2>
+    <p class="lede" data-anim="up" style="transition-delay:.12s; max-width:46ch">It detects smoke and combustible gases such as LPG and CO. It gives a relative smoke level, not an exact ppm reading.</p>
+    <ol class="numlist" data-anim="up" style="transition-delay:.2s; max-width:48ch">
+      <li><div><span class="em">Heat</span><br><span class="body">A small 5 V heater warms the sensing material.</span></div></li>
+      <li><div><span class="em">Detect</span><br><span class="body">Smoke or gas lowers its electrical resistance.</span></div></li>
+      <li><div><span class="em">Read</span><br><span class="body">The module outputs a changing <span class="chip">analog voltage</span>; the ESP32 reads it through the ADC on GPIO1.</span></div></li>
+    </ol>
+    <div class="panel accent" data-anim="up" style="transition-delay:.3s; margin-top:18px; max-width:48ch">
+      <h3 class="sub" style="font-size:20px; margin-bottom:6px">Calibration</h3>
+      <p class="body" style="margin:0">Warm it up for <span class="chip">60 seconds</span> in clean air, record the normal reading, then set warning and danger thresholds above that baseline. Test and fine-tune using safe, controlled smoke.</p>
+    </div>
+  </div>
 </section>
 
 <!-- ============================================= 13 INSIDE THE DHT11 SENSOR -->
-<section class="slide" data-title="Inside the DHT11">
+<section class="slide" data-title="How the DHT11 works">
+  <template>
   <div class="kicker" data-anim="down">Sensor mechanism &#8211; 2 of 2</div>
   <h2 class="head" data-anim="up" style="transition-delay:.05s; font-size:40px; margin-bottom:2px">
     The DHT11 is two analogue parts and a <span class="hot">tiny computer</span> that hides them.
@@ -739,6 +758,23 @@ checksum == (b0 + b1 + b2 + b3) &amp; <span class="n">0xFF</span></pre>
           budget never touches the decision.
         </p>
       </div>
+    </div>
+  </div>
+  </template>
+
+  <div class="bleed left sensor-internal" style="background-image:url('assets/img/dht11_internal.jpg'); width:46%; background-position:center; background-size:contain; background-repeat:no-repeat; background-color:#f6f4ef"></div>
+  <div style="width:50%; height:100%; margin-left:auto; display:flex; flex-direction:column; justify-content:center">
+    <div class="kicker" data-anim="down">Sensor working · DHT11</div>
+    <h2 class="head" data-anim="up" style="transition-delay:.05s; font-size:45px">DHT11: measures<br>temperature and humidity.</h2>
+    <p class="lede" data-anim="up" style="transition-delay:.12s; max-width:46ch">A temperature element and a humidity element sit inside the sensor. Its built-in controller converts both readings into digital data.</p>
+    <ol class="numlist" data-anim="up" style="transition-delay:.2s; max-width:48ch">
+      <li><div><span class="em">Measure</span><br><span class="body">The temperature and humidity elements respond to the surrounding air.</span></div></li>
+      <li><div><span class="em">Convert</span><br><span class="body">The internal controller converts the readings to digital values.</span></div></li>
+      <li><div><span class="em">Send</span><br><span class="body">It uses a <span class="chip">single-wire digital protocol</span> and sends a 40-bit data packet to GPIO4.</span></div></li>
+    </ol>
+    <div class="panel accent" data-anim="up" style="transition-delay:.3s; margin-top:18px; max-width:48ch">
+      <h3 class="sub" style="font-size:20px; margin-bottom:6px">Calibration</h3>
+      <p class="body" style="margin:0">The DHT11 is factory calibrated. We compare it with a trusted thermometer or hygrometer; if a small constant difference appears, we apply a software offset.</p>
     </div>
   </div>
 </section>
