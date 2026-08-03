@@ -19,25 +19,23 @@
 #include "web_server.h"
 #include "alert_manager.h"
 
-void setup()
-{
-    Serial.begin(115200);
-    delay(100);
-    Serial.println();
-    Serial.println(F("=== Fire & Smoke Master starting ==="));
+void setup() {
+  Serial.begin(115200);
+  delay(100);
+  Serial.println();
+  Serial.println(F("=== Fire & Smoke Master starting ==="));
 
-    initOLED();        // bring the display up first so we can show progress
-    initAlerts();      // LEDs + buzzer
-    initWiFi();        // start the Access Point
-    initWebServer();   // start the HTTP API + dashboard
+  initOLED();       // bring the display up first so we can show progress
+  initAlerts();     // LEDs + buzzer
+  initWiFi();       // start the Access Point
+  initWebServer();  // start the HTTP API + dashboard
 
-    Serial.println(F("Master ready."));
+  Serial.println(F("Master ready."));
 }
 
-void loop()
-{
-    handleWebServer();   // service incoming HTTP requests from nodes / browsers
-    updateNodeStatus();  // expire nodes that stopped reporting
-    updateAlerts();      // LEDs + buzzer follow the worst node level
-    updateOLED();        // rotate the on-device display
+void loop() {
+  handleWebServer();   // service incoming HTTP requests from nodes / browsers
+  updateNodeStatus();  // expire nodes that stopped reporting
+  updateAlerts();      // LEDs + buzzer follow the worst node level
+  updateOLED();        // rotate the on-device display
 }

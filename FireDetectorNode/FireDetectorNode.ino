@@ -60,18 +60,11 @@ void setup()
     Serial.printf("smoke=%d  temp=%.1f C  hum=%.0f%%\n", smoke, temp, hum);
 
     // --- 2. Local danger -> buzzer ----------------------------------------
-    bool danger = (smoke >= SMOKE_CRIT_LOCAL) || (temp >= TEMP_CRIT_LOCAL);
-    if (danger)
-    {
-        Serial.println(F("LOCAL DANGER - sounding buzzer"));
-        for (int i = 0; i < 5; i++)            // ~2.5 s of alarm before sleep
-        {
-            digitalWrite(BUZZER_PIN, HIGH);
-            delay(250);
-            digitalWrite(BUZZER_PIN, LOW);
-            delay(250);
-        }
-    }
+    // Two levels. Even a whiff of gas is audible at the node, and because the
+    // same index goes to the master in step 3, the master starts chirping too.
+    // This runs BEFORE the radio comes up on purpose: if the master is off,
+    // out of range or crashed, the node in the room still makes noise.
+    soundLocal(localLevel(smoke, temp));
 
     // --- 3. Send to master -------------------------------------------------
     if (connectWiFi())
@@ -90,6 +83,46 @@ void setup()
 void loop()
 {
     // never reached: the node deep-sleeps at the end of setup()
+}
+
+// ---------------------------------------------------------------------------
+//  Local alarm
+// ---------------------------------------------------------------------------
+// Mirrors the master's nodeLevel(): 0 = NORMAL, 1 = WARNING, 2 = CRITICAL.
+// Either condition trips it, never both - a smouldering fire makes smoke long
+// before heat, a flash fire does the reverse.
+int localLevel(int smoke, float temp)
+{
+    if (smoke >= SMOKE_CRIT_LOCAL || temp >= TEMP_CRIT_LOCAL) return 2;
+    if (smoke >= SMOKE_WARN_LOCAL || temp >= TEMP_WARN_LOCAL) return 1;
+    return 0;
+}
+
+// Blocking on purpose: the node has nothing else to do, and a few seconds of
+// alarm before transmitting is the correct priority.
+static void beep(int times, int onMs, int offMs)
+{
+    for (int i = 0; i < times; i++)
+    {
+        digitalWrite(BUZZER_PIN, HIGH);
+        delay(onMs);
+        digitalWrite(BUZZER_PIN, LOW);
+        delay(offMs);
+    }
+}
+
+void soundLocal(int level)
+{
+    if (level == 2)
+    {
+        Serial.println(F("LOCAL CRITICAL - sounding buzzer"));
+        beep(5, 250, 250);                     // ~2.5 s of alarm
+    }
+    else if (level == 1)
+    {
+        Serial.println(F("LOCAL WARNING - gas detected, chirping"));
+        beep(WARN_BEEPS, WARN_BEEP_ON_MS, WARN_BEEP_OFF_MS);
+    }
 }
 
 // ---------------------------------------------------------------------------

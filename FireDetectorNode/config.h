@@ -72,8 +72,28 @@
 // ---- Local danger thresholds (for the node's own buzzer) -------------
 // Applied to the calibrated index above, so keep them in sync with the
 // master (config.h) for consistent behaviour.
+//
+// TWO levels, so a small amount of gas is not ignored:
+//
+//   WARNING  - a whiff. Short double chirp, and the master (which gets the
+//              same index) starts its own slow WARNING chirp.
+//   CRITICAL - a real fire signature. 2.5 s of alarm before the radio.
+//
+// SMOKE_WARN_LOCAL sits above the measured clean-air noise ceiling: the
+// calibration run showed a noise band of 29 scaled counts, which is index
+// ~71. 120 leaves ~1.7x headroom above that. If the node chirps in clean
+// air, this number is too low for YOUR sensor - raise it to 150-180.
+// Keep it identical to SMOKE_WARN in FireDetectorMaster/config.h.
+#define SMOKE_WARN_LOCAL   120
+#define TEMP_WARN_LOCAL    45.0
 #define SMOKE_CRIT_LOCAL   600
 #define TEMP_CRIT_LOCAL    60.0
+
+// Buzzer pattern for the local WARNING chirp (short - the node is on a
+// battery and a whiff is not an evacuation signal).
+#define WARN_BEEPS         2
+#define WARN_BEEP_ON_MS    80
+#define WARN_BEEP_OFF_MS   120
 
 // ---- DHT11 sensor type ----------------------------------------------
 // The DHT11 is a single-wire digital temperature/humidity sensor (NOT

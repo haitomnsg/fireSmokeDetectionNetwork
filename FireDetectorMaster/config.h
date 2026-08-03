@@ -62,7 +62,10 @@
 //  Nodes send "smoke" already scaled to a 0..1000 range so the master
 //  thresholds are independent of the node's ADC resolution.
 // ---------------------------------------------------------------------
-#define SMOKE_WARN      300               // smoke level -> WARNING
+// SMOKE_WARN must match SMOKE_WARN_LOCAL in FireDetectorNode/config.h, so the
+// node's own chirp and the master's chirp trip on the same whiff of gas.
+// Raise BOTH together if clean air ever trips a warning.
+#define SMOKE_WARN      120               // smoke level -> WARNING
 #define SMOKE_CRIT      600               // smoke level -> CRITICAL
 #define TEMP_WARN       45.0              // deg C       -> WARNING
 #define TEMP_CRIT       60.0              // deg C       -> CRITICAL
